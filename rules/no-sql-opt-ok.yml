@@ -1,0 +1,19 @@
+id: no-sql-opt-ok
+language: rust
+# Enforced at error severity after clearing all remaining call sites in Wave 2.2.
+severity: error
+message: "Do not swallow SQL errors with sql!(opt_ok ...) or sql!(opt ...).ok(); propagate or handle Result explicitly"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  any:
+    - kind: macro_invocation
+      regex: ^sql!\(\s*opt_ok\b
+    - kind: call_expression
+      regex: ^sql!\(\s*opt(_val)?\b[\s\S]*\)\s*\.ok\(\)$

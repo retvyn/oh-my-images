@@ -1,0 +1,48 @@
+[package]
+name = "omi-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Core configuration, cryptography, domain models, PostgreSQL 19 + DuckLake DB, policy, tiering, and worker runtime for Oh-My-Images"
+
+[features]
+test-utils = []
+
+[dependencies]
+aes-gcm.workspace = true
+arc-swap.workspace = true
+argon2.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+bcrypt.workspace = true
+chrono = { workspace = true, features = ["serde"] }
+cron.workspace = true
+deadpool-postgres.workspace = true
+futures-util.workspace = true
+hex.workspace = true
+hmac.workspace = true
+rand.workspace = true
+rustls = { workspace = true, features = ["ring", "std", "tls12"] }
+rustls-pki-types.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "sync", "time", "net", "fs", "io-util"] }
+tokio-postgres.workspace = true
+tokio-rustls = { workspace = true, features = ["ring", "tls12"] }
+tokio-util.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid = { workspace = true, features = ["serde", "v4", "v7"] }
+webpki-roots.workspace = true
+
+[dev-dependencies]
+omi-core = { path = ".", features = ["test-utils"] }
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

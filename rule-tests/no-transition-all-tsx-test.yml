@@ -1,0 +1,25 @@
+id: no-transition-all-tsx
+valid:
+  - |
+    export const Ok = () => <div className="transition-[opacity,transform] duration-150" />;
+  - |
+    export const OkBorder = () => <div className="transition-[border-top-color,color]" />;
+  - |
+    export const OkClip = () => <div className="transition-[clip-path,transform]" />;
+invalid:
+  - |
+    export const BadAll = () => <div className="opacity-0 transition-all group-hover:opacity-100" />;
+  - |
+    export const BadWidth = () => <aside className="transition-[width]" />;
+  - |
+    export const BadHeight = () => <div className="md:transition-[height]" />;
+  - |
+    export const BadTop = () => <div className="transition-[top]" />;
+  - |
+    export const BadLeft = () => <div className="transition-[left]" />;
+  - |
+    export const BadList = () => <div className="transition-[opacity,_width]" />;
+  - |
+    export const BadPadding = () => <div className="transition-[padding-left]" />;
+  - |
+    export const BadTpl = ({ on }: { on: boolean }) => <div className={`transition-all ${on ? 'opacity-100' : 'opacity-0'}`} />;

@@ -1,0 +1,37 @@
+{
+  "locked": true,
+  "share": {
+    "id": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+    "slug": "editorial-2026",
+    "user_id": "33333333-3333-3333-3333-333333333333",
+    "username": "alice",
+    "title": "Editorial Press Kit",
+    "has_password": true,
+    "views": 42,
+    "likes_count": 5,
+    "liked": true,
+    "photo_ids": [
+      "11111111-1111-1111-1111-111111111111"
+    ],
+    "album_ids": [
+      "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+    ],
+    "photo_count": 1,
+    "album_count": 1,
+    "share_url": "https://img.example.com/s/editorial-2026",
+    "owner": {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "username": "alice",
+      "nickname": "Alice",
+      "avatar_key": "avatars/alice.png",
+      "avatar_url": "https://img.example.com/i/avatars/alice.png"
+    },
+    "owner_username": "alice",
+    "created_at": "2026-12-11T10:00:00Z"
+  },
+  "photos": [],
+  "albums": [],
+  "total": 1,
+  "likes_count": 5,
+  "liked": false
+}

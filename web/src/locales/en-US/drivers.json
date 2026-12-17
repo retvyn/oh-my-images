@@ -1,0 +1,45 @@
+{
+  "drivers": {
+    "common": {
+      "fields": {
+        "url_prefix": {
+          "label": "Public URL Prefix"
+        }
+      },
+      "scan": {
+        "fields": {
+          "mode": {
+            "label": "Execution Mode",
+            "options": {
+              "async": "Asynchronous",
+              "sync": "Synchronous"
+            }
+          },
+          "suspect_action": {
+            "label": "Suspect Verdict Action",
+            "options": {
+              "manual_review": "Quarantine for Manual Review"
+            }
+          },
+          "blocked_action": {
+            "label": "Blocked Verdict Action",
+            "options": {
+              "quarantine": "Move to Quarantine",
+              "delete": "Delete Immediately"
+            }
+          }
+        }
+      }
+    },
+    "scan": {
+      "openai_vision": {
+        "name": "OpenAI-Compatible Vision Moderation"
+      }
+    },
+    "ai": {
+      "gemini": {
+        "name": "Google Gemini (Nano Banana)"
+      }
+    }
+  }
+}

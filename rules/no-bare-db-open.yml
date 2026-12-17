@@ -1,0 +1,34 @@
+id: no-bare-db-open
+language: rust
+severity: error
+message: "Database connections must only be opened inside crates/omi-core/src/db.rs via omi_core::db::PgPool"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "crates/omi-core/src/db.rs"
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  any:
+    - pattern: tokio_postgres::connect($$$)
+    - pattern: ::tokio_postgres::connect($$$)
+    - pattern: tokio_postgres::Config::new()
+    - pattern: tokio_postgres::Config::default()
+    - pattern: tokio_postgres::Config::from_str($$$)
+    - pattern: deadpool_postgres::Pool::builder($$$)
+    - pattern: deadpool_postgres::Manager::from_config($$$)
+    - pattern: deadpool_postgres::Manager::new($$$)
+    - pattern: deadpool_postgres::Config::new()
+    - pattern: deadpool_postgres::Config::default()
+    - pattern: $CFG.create_pool($$$)
+    - kind: scoped_identifier
+      regex: ^(::)?(tokio_postgres::(connect|Config)|deadpool_postgres::(Pool|Manager|Config))(::|$)
+    - kind: scoped_type_identifier
+      regex: ^(::)?(tokio_postgres::Config|deadpool_postgres::(Pool|Manager|Config))$
+    - kind: use_declaration
+      regex: \btokio_postgres(\s+as\b|::(\*|(connect|Config)\b|\{[^;]*\b(self|connect|Config)\b))
+    - kind: use_declaration
+      regex: \bdeadpool_postgres(\s+as\b|::(\*|(Pool|Manager|Config)\b|\{[^;]*\b(self|Pool|Manager|Config)\b))

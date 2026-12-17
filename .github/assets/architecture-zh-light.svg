@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 532" width="960" height="532" role="img" aria-label="Oh-My-Images 实时系统架构与数据流">
+  <title>Oh-My-Images 实时系统架构与数据流</title>
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="ambient-coral" cx="15%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#e5484d" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#e5484d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambient-sky" cx="86%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow-coral" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0.5 1 L 7 4 L 0.5 7 z" fill="#e5484d"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0.5 1 L 7 4 L 0.5 7 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0.5 1 L 7 4 L 0.5 7 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0.5 1 L 7 4 L 0.5 7 z" fill="#d97706"/>
+    </marker>
+    <filter id="glow-coral" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-sky" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-emerald" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-amber" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .header { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; letter-spacing: 0.06em; }
+    .legend { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 500; }
+    .title  { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 600; }
+    .mono   { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 400; }
+    .flow-line {
+      stroke-dasharray: 5 7;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    .flow-line-fast {
+      stroke-dasharray: 5 7;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 24; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line, .flow-line-fast { animation: none !important; }
+    }
+  </style>
+
+  <!-- Canvas Backdrop -->
+  <rect x="1" y="1" width="958" height="530" rx="16" fill="#f8fafc" stroke="#dbe3ef" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="530" rx="16" fill="url(#dot-grid)"/>
+  <rect x="1" y="1" width="958" height="530" rx="16" fill="url(#ambient-coral)"/>
+  <rect x="1" y="1" width="958" height="530" rx="16" fill="url(#ambient-sky)"/>
+
+  <!-- Header & Stream Legend -->
+  <g>
+    <circle cx="38" cy="28" r="3.5" fill="#e5484d">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2.0s" repeatCount="indefinite"/>
+    </circle>
+    <text x="50" y="32" class="header" fill="#0f172a" font-size="11.5">OH-MY-IMAGES · 实时架构与数据流</text>
+    <circle cx="514" cy="28" r="3.5" fill="#e5484d"/>
+    <text x="523" y="31.5" class="legend" fill="#475569" font-size="10.5">上传与秒传</text>
+    <circle cx="612" cy="28" r="3.5" fill="#0284c7"/>
+    <text x="621" y="31.5" class="legend" fill="#475569" font-size="10.5">直链动态处理</text>
+    <circle cx="718" cy="28" r="3.5" fill="#059669"/>
+    <text x="727" y="31.5" class="legend" fill="#475569" font-size="10.5">事务与热通知</text>
+    <circle cx="824" cy="28" r="3.5" fill="#d97706"/>
+    <text x="833" y="31.5" class="legend" fill="#475569" font-size="10.5">队列与冷分层</text>
+  </g>
+
+  <!-- Single Binary Outer Frame -->
+  <g>
+    <rect x="32" y="146" width="896" height="238" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <circle cx="52" cy="164" r="3" fill="#e5484d"/>
+    <text x="62" y="167.5" class="mono" fill="#0f172a" font-size="10.5" font-weight="600">oh-my-images · 单一二进制</text>
+    <text x="268" y="167.5" class="mono" fill="#64748b" font-size="9.6">Rust 1.100.1 · Axum 0.8 · 零外部守护进程</text>
+  </g>
+
+  <!-- Animated Data-Flow Rails -->
+  <g>
+    <path d="M 250 116 L 250 179" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 250 116 L 250 179" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-coral)"/>
+  </g>
+  <g>
+    <path d="M 640 116 L 640 124 Q 640 132 632 132 L 518 132 Q 510 132 510 140 L 510 179" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 640 116 L 640 124 Q 640 132 632 132 L 518 132 Q 510 132 510 140 L 510 179" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-sky)"/>
+  </g>
+  <g>
+    <path d="M 770 116 L 770 179" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 770 116 L 770 179" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-sky)"/>
+  </g>
+  <g>
+    <path d="M 172 248 L 172 289" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 172 248 L 172 289" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-sky)"/>
+  </g>
+  <g>
+    <path d="M 204 290 L 204 249" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 204 290 L 204 249" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line-fast" marker-end="url(#arrow-sky)"/>
+  </g>
+  <g>
+    <path d="M 188 364 L 188 423" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 188 364 L 188 423" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-coral)"/>
+  </g>
+  <g>
+    <path d="M 480 248 L 480 289" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 480 248 L 480 289" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-amber)"/>
+  </g>
+  <g>
+    <path d="M 560 248 L 560 260 Q 560 268 568 268 L 764 268 Q 772 268 772 276 L 772 289" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 560 248 L 560 260 Q 560 268 568 268 L 764 268 Q 772 268 772 276 L 772 289" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-sky)"/>
+  </g>
+  <g>
+    <path d="M 614 214 L 633 214" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 614 214 L 633 214" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-emerald)"/>
+  </g>
+  <g>
+    <path d="M 456 364 L 456 423" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 456 364 L 456 423" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-emerald)"/>
+  </g>
+  <g>
+    <path d="M 504 424 L 504 365" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 504 424 L 504 365" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-emerald)"/>
+  </g>
+  <g>
+    <path d="M 560 364 L 560 392 Q 560 400 568 400 L 764 400 Q 772 400 772 408 L 772 423" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 560 364 L 560 392 Q 560 400 568 400 L 764 400 Q 772 400 772 408 L 772 423" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-amber)"/>
+  </g>
+  <g>
+    <path d="M 614 465 L 629 465" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 614 465 L 629 465" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" class="flow-line" marker-end="url(#arrow-amber)"/>
+  </g>
+  <text x="258" y="134" text-anchor="start" class="mono" fill="#e5484d" font-size="9.5" opacity="0.92">上传与秒传</text>
+  <text x="574" y="127" text-anchor="middle" class="mono" fill="#0284c7" font-size="9.5" opacity="0.92">/i/{key}</text>
+  <text x="778" y="134" text-anchor="start" class="mono" fill="#0284c7" font-size="9.5" opacity="0.92">SPA</text>
+  <text x="214" y="273" text-anchor="start" class="mono" fill="#0284c7" font-size="9.5" opacity="0.92">零拷贝 SIMD</text>
+  <text x="197" y="405" text-anchor="start" class="mono" fill="#e5484d" font-size="9.5" opacity="0.92">单次写入</text>
+  <text x="448" y="405" text-anchor="end" class="mono" fill="#059669" font-size="9.5" opacity="0.92">SQL 事务</text>
+  <text x="512" y="405" text-anchor="start" class="mono" fill="#059669" font-size="9.5" opacity="0.92">NOTIFY</text>
+  <text x="666" y="394" text-anchor="middle" class="mono" fill="#d97706" font-size="9.5" opacity="0.92">DETACH CONCURRENTLY</text>
+
+  <!-- Subsystem Nodes -->
+  <g>
+    <rect x="48" y="56" width="404" height="58" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="49" y="67" width="3.5" height="36" rx="1.75" fill="#e5484d"/>
+    <circle cx="437" cy="71" r="3" fill="#e5484d">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <text x="66" y="81" class="title" fill="#0f172a" font-size="13.2">浏览器与图床客户端</text>
+    <text x="66" y="100" class="mono" fill="#475569" font-size="10.3">React 19 SPA · WebCrypto SHA-256 · REST API v2 / CLI</text>
+  </g>
+  <g>
+    <rect x="508" y="56" width="404" height="58" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="509" y="67" width="3.5" height="36" rx="1.75" fill="#0284c7"/>
+    <circle cx="897" cy="71" r="3" fill="#0284c7">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="526" y="81" class="title" fill="#0f172a" font-size="13.2">CDN 与反向代理 (Caddy / Nginx)</text>
+    <text x="526" y="100" class="mono" fill="#475569" font-size="10.3">HTTPS · /i/{key}?w=&amp;fmt=webp · RealIP</text>
+  </g>
+  <g>
+    <rect x="56" y="182" width="556" height="64" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="57" y="193" width="3.5" height="42" rx="1.75" fill="#e5484d"/>
+    <circle cx="597" cy="197" r="3" fill="#e5484d">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" begin="0.3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="74" y="207" class="title" fill="#0f172a" font-size="13.2">Axum 0.8 网关与领域服务层</text>
+    <text x="74" y="226" class="mono" fill="#475569" font-size="10.3">omi-server · omi-svc-media · omi-svc-admin · 鉴权 / 配额 / Zip64</text>
+  </g>
+  <g>
+    <rect x="636" y="182" width="268" height="64" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="637" y="193" width="3.5" height="42" rx="1.75" fill="#059669"/>
+    <circle cx="889" cy="197" r="3" fill="#059669">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="1.0s" repeatCount="indefinite"/>
+    </circle>
+    <text x="654" y="207" class="title" fill="#0f172a" font-size="13.2">内嵌 SPA 与热配置缓存</text>
+    <text x="654" y="226" class="mono" fill="#475569" font-size="10.3">include_dir!(web/dist) · 配置热更新</text>
+  </g>
+  <g>
+    <rect x="56" y="292" width="264" height="70" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="72" y="293" width="52" height="2.8" rx="1.4" fill="#0284c7"/>
+    <circle cx="305" cy="308" r="3" fill="#0284c7">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.0s" begin="0.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="72" y="323" class="title" fill="#0f172a" font-size="13">进程内 SIMD 媒体引擎</text>
+    <text x="72" y="344" class="mono" fill="#475569" font-size="10.1">omi-media · zune · WebP/AVIF · moka</text>
+  </g>
+  <g>
+    <rect x="348" y="292" width="264" height="70" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="364" y="293" width="52" height="2.8" rx="1.4" fill="#d97706"/>
+    <circle cx="597" cy="308" r="3" fill="#d97706">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.5s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="364" y="323" class="title" fill="#0f172a" font-size="13">4 队列引擎与分层调度</text>
+    <text x="364" y="344" class="mono" fill="#475569" font-size="10.1">omi-core · SKIP LOCKED · Cron</text>
+  </g>
+  <g>
+    <rect x="640" y="292" width="264" height="70" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="656" y="293" width="52" height="2.8" rx="1.4" fill="#0284c7"/>
+    <circle cx="889" cy="308" r="3" fill="#0284c7">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.7s" begin="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="656" y="323" class="title" fill="#0f172a" font-size="13">6 类可插拔外部驱动</text>
+    <text x="656" y="344" class="mono" fill="#475569" font-size="10.1">omi-drivers · AI / 审核 / 支付 / OAuth</text>
+  </g>
+  <g>
+    <rect x="48" y="426" width="280" height="78" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="49" y="437" width="3.5" height="56" rx="1.75" fill="#e5484d"/>
+    <circle cx="313" cy="441" r="3" fill="#e5484d">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="66" y="454" class="title" fill="#0f172a" font-size="13.2">10 种存储后端 (omi-storage)</text>
+    <text x="66" y="474" class="mono" fill="#475569" font-size="10.3">Local · S3 · R2 · OSS · COS · 七牛</text>
+    <text x="66" y="490" class="mono" fill="#64748b" font-size="10.2">又拍 · SFTP · FTP · WebDAV</text>
+  </g>
+  <g>
+    <rect x="348" y="426" width="264" height="78" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="349" y="437" width="3.5" height="56" rx="1.75" fill="#059669"/>
+    <circle cx="597" cy="441" r="3" fill="#059669">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.3s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+    <text x="366" y="454" class="title" fill="#0f172a" font-size="13.2">PostgreSQL 19 + pg_duckdb</text>
+    <text x="366" y="474" class="mono" fill="#475569" font-size="10.3">54 张数据表 · 24 项不变量</text>
+    <text x="366" y="490" class="mono" fill="#64748b" font-size="10.2">原生月度分区 · LISTEN/NOTIFY</text>
+  </g>
+  <g>
+    <rect x="632" y="426" width="280" height="78" rx="10" fill="#ffffff" stroke="#d5dfec" stroke-width="1"/>
+    <rect x="633" y="437" width="3.5" height="56" rx="1.75" fill="#d97706"/>
+    <circle cx="897" cy="441" r="3" fill="#d97706">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.9s" begin="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="650" y="454" class="title" fill="#0f172a" font-size="13.2">DuckLake Parquet 冷数据湖</text>
+    <text x="650" y="474" class="mono" fill="#475569" font-size="10.3">无锁 DETACH CONCURRENTLY 归档</text>
+    <text x="650" y="490" class="mono" fill="#64748b" font-size="10.2">Zstd Parquet · 透明冷数据回热</text>
+  </g>
+
+  <!-- Animated Data-Flow Packets -->
+  <g>
+    <circle r="3.2" fill="#e5484d" opacity="0" filter="url(#glow-coral)">
+      <animateMotion dur="2.00s" begin="0.00s" repeatCount="indefinite" path="M 250 116 L 250 179"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#e5484d" opacity="0" filter="url(#glow-coral)">
+      <animateMotion dur="2.00s" begin="1.00s" repeatCount="indefinite" path="M 250 116 L 250 179"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="1.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="2.40s" begin="0.00s" repeatCount="indefinite" path="M 640 116 L 640 124 Q 640 132 632 132 L 518 132 Q 510 132 510 140 L 510 179"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.40s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="2.40s" begin="1.20s" repeatCount="indefinite" path="M 640 116 L 640 124 Q 640 132 632 132 L 518 132 Q 510 132 510 140 L 510 179"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.40s" begin="1.20s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="2.20s" begin="0.00s" repeatCount="indefinite" path="M 770 116 L 770 179"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.20s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="1.50s" begin="0.00s" repeatCount="indefinite" path="M 172 248 L 172 289"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.50s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="1.50s" begin="0.00s" repeatCount="indefinite" path="M 204 290 L 204 249"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.50s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#e5484d" opacity="0" filter="url(#glow-coral)">
+      <animateMotion dur="2.00s" begin="0.00s" repeatCount="indefinite" path="M 188 364 L 188 423"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#e5484d" opacity="0" filter="url(#glow-coral)">
+      <animateMotion dur="2.00s" begin="1.00s" repeatCount="indefinite" path="M 188 364 L 188 423"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="1.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#d97706" opacity="0" filter="url(#glow-amber)">
+      <animateMotion dur="1.80s" begin="0.00s" repeatCount="indefinite" path="M 480 248 L 480 289"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.80s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="2.50s" begin="0.00s" repeatCount="indefinite" path="M 560 248 L 560 260 Q 560 268 568 268 L 764 268 Q 772 268 772 276 L 772 289"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.50s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#0284c7" opacity="0" filter="url(#glow-sky)">
+      <animateMotion dur="2.50s" begin="1.25s" repeatCount="indefinite" path="M 560 248 L 560 260 Q 560 268 568 268 L 764 268 Q 772 268 772 276 L 772 289"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.50s" begin="1.25s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#059669" opacity="0" filter="url(#glow-emerald)">
+      <animateMotion dur="1.30s" begin="0.00s" repeatCount="indefinite" path="M 614 214 L 633 214"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.30s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#059669" opacity="0" filter="url(#glow-emerald)">
+      <animateMotion dur="1.90s" begin="0.00s" repeatCount="indefinite" path="M 456 364 L 456 423"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.90s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#059669" opacity="0" filter="url(#glow-emerald)">
+      <animateMotion dur="1.90s" begin="0.95s" repeatCount="indefinite" path="M 456 364 L 456 423"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.90s" begin="0.95s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#059669" opacity="0" filter="url(#glow-emerald)">
+      <animateMotion dur="2.10s" begin="0.00s" repeatCount="indefinite" path="M 504 424 L 504 365"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.10s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#059669" opacity="0" filter="url(#glow-emerald)">
+      <animateMotion dur="2.10s" begin="1.05s" repeatCount="indefinite" path="M 504 424 L 504 365"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.10s" begin="1.05s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#d97706" opacity="0" filter="url(#glow-amber)">
+      <animateMotion dur="2.80s" begin="0.00s" repeatCount="indefinite" path="M 560 364 L 560 392 Q 560 400 568 400 L 764 400 Q 772 400 772 408 L 772 423"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.80s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#d97706" opacity="0" filter="url(#glow-amber)">
+      <animateMotion dur="2.80s" begin="1.40s" repeatCount="indefinite" path="M 560 364 L 560 392 Q 560 400 568 400 L 764 400 Q 772 400 772 408 L 772 423"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.80s" begin="1.40s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <circle r="3.2" fill="#d97706" opacity="0" filter="url(#glow-amber)">
+      <animateMotion dur="1.40s" begin="0.00s" repeatCount="indefinite" path="M 614 465 L 629 465"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="1.40s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

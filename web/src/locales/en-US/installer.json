@@ -1,0 +1,81 @@
+{
+  "installer": {
+    "title": "Oh-My-Images Setup Wizard",
+    "stepOf": "Step {{current}} of {{total}}",
+    "next": "Continue",
+    "prev": "Back",
+    "steps": {
+      "license": "License",
+      "database": "Database",
+      "siteAdmin": "Site & Admin",
+      "complete": "Complete"
+    },
+    "license": {
+      "heading": "Software License & Disclaimer",
+      "agreeLabel": "I have read and agree to the Software License & Disclaimer above"
+    },
+    "db": {
+      "heading": "Database Configuration",
+      "installToken": "Install Token",
+      "installTokenRequiredError": "Please enter the install token first",
+      "host": "Host",
+      "port": "Port",
+      "user": "Username",
+      "password": "Password",
+      "database": "Database Name",
+      "sslmode": "SSL Mode",
+      "testButton": "Test Connection",
+      "testing": "Checking connection…",
+      "probeSuccess": "Database connected",
+      "probeRejected": "Database connection failed",
+      "probeRejectedDetail": "Detected PostgreSQL major version {{major}} ({{version}}). PostgreSQL 18 or newer is required.",
+      "ducklakeStatus": "DuckLake Tiering",
+      "lakehousePath": "Lakehouse Path",
+      "available": "Available",
+      "validation": {
+        "hostRequired": "Host is required",
+        "portInvalid": "Invalid port",
+        "userRequired": "Username is required",
+        "databaseRequired": "Database name is required"
+      }
+    },
+    "siteAdmin": {
+      "heading": "Site & Superadmin Configuration",
+      "siteSection": "Site & Storage",
+      "siteName": "Site Name",
+      "siteUrl": "Site URL",
+      "siteDesc": "Site Subtitle / Description",
+      "lakehousePath": "Cold Archive Path",
+      "adminSection": "Superadmin Account",
+      "adminUsername": "Admin Username",
+      "adminEmail": "Admin Email",
+      "adminPassword": "Password",
+      "adminConfirmPassword": "Confirm Password",
+      "startInstall": "Start Installation",
+      "installing": "Installing Oh-My-Images…",
+      "progressTitle": "Installation Progress",
+      "logConsole": "Installation Log",
+      "waitingLogs": "Waiting for server progress events…",
+      "eventCount": "{{count}} events",
+      "installFailed": "Installation Failed",
+      "validation": {
+        "siteNameRequired": "Site name is required",
+        "siteUrlInvalid": "Enter a valid http:// or https:// URL",
+        "usernameMin": "Username must be at least 3 characters (letters, digits, _ or -)",
+        "emailInvalid": "Enter a valid email address",
+        "passwordMin": "Password must be at least 8 characters",
+        "passwordMismatch": "Passwords do not match"
+      }
+    },
+    "complete": {
+      "heading": "Installation Complete",
+      "summarySite": "Site Name",
+      "summaryUrl": "Site URL",
+      "summaryAdmin": "Superadmin",
+      "summaryDb": "Database Engine",
+      "summaryTiering": "Tiering Mode",
+      "goHome": "Go to Home",
+      "goLogin": "Sign In"
+    }
+  }
+}

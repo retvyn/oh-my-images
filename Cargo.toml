@@ -1,0 +1,130 @@
+[workspace]
+members = [
+    "crates/omi-net",
+    "crates/omi-core",
+    "crates/omi-media",
+    "crates/omi-storage",
+    "crates/omi-drivers",
+    "crates/omi-svc-media",
+    "crates/omi-svc-admin",
+    "crates/omi-server",
+    "bins/oh-my-images",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+# Workspace crates
+omi-net = { path = "crates/omi-net" }
+omi-core = { path = "crates/omi-core" }
+omi-media = { path = "crates/omi-media" }
+omi-storage = { path = "crates/omi-storage" }
+omi-drivers = { path = "crates/omi-drivers" }
+omi-svc-media = { path = "crates/omi-svc-media" }
+omi-svc-admin = { path = "crates/omi-svc-admin" }
+omi-server = { path = "crates/omi-server" }
+
+# External crates (alphabetical; default-features = false for crates with optional defaults)
+ab_glyph = "0.2"
+aes-gcm = "0.11"
+arc-swap = "1"
+argon2 = "0.6"
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.23"
+bcrypt = "0.19"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = "4"
+crc32fast = "1"
+cron = "0.15"
+csv = "1"
+deadpool-postgres = "0.15"
+fast_image_resize = { version = "6", default-features = false }
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.13"
+image = { version = "0.25", default-features = false }
+imageproc = { version = "0.27", default-features = false }
+img-parts = "0.4"
+include_dir = "0.7"
+jpeg-encoder = "0.7"
+kamadak-exif = "0.6"
+lettre = { version = "0.11", default-features = false }
+md-5 = "0.11"
+mime_guess = "2"
+moka = { version = "0.12", default-features = false }
+percent-encoding = "2"
+proptest = "1"
+qrcodegen = "1.8"
+quick-xml = "0.42"
+rand = "0.10"
+ravif = { version = "0.13", default-features = false }
+rayon = "1"
+reqwest = { version = "0.13", default-features = false }
+rgb = "0.8"
+rsa = "0.10"
+russh = { version = "0.66", default-features = false }
+russh-sftp = "4"
+rustls = { version = "0.23", default-features = false }
+rustls-pki-types = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.11"
+sha2 = "0.11"
+subtle = "2.6"
+suppaftp = { version = "13", default-features = false }
+tempfile = "3"
+thiserror = "2"
+thumbhash = "0.1"
+tokio = "1"
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-serde_json-1", "with-uuid-1"] }
+tokio-rustls = { version = "0.26", default-features = false }
+tokio-stream = "0.1"
+tokio-util = "0.7"
+tower-http = "0.6"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+url = "2.5"
+uuid = "1"
+webp = { version = "0.3", default-features = false }
+webpki-roots = "1"
+x509-parser = "0.18"
+zip = { version = "9", default-features = false }
+zune-jpeg = "0.5"
+zune-png = "0.5"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unfulfilled_lint_expectations = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+redundant_clone = "deny"
+# Deferred (so `clippy --all-targets -- -D warnings` stays green):
+#   let_underscore_must_use — 221 existing hits (165 in src/, 56 in tests/)
+#   expect_used, panic, fn_params_excessive_bools, large_futures
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+# Must remain "unwind" so CatchPanicLayer, worker/cron catch_unwind, and MediaEngine panic isolation work in release builds.
+panic = "unwind"
+overflow-checks = true
+
+# Pure encoders on already-validated bounded RGBA buffers (~26-29% faster,
+# bit-identical output). All `omi-*` crates and untrusted-input decoders stay `overflow-checks = true`.
+[profile.release.package.rav1e]
+overflow-checks = false
+
+[profile.release.package.jpeg-encoder]
+overflow-checks = false

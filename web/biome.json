@@ -1,0 +1,381 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": false
+  },
+  "files": {
+    "includes": ["src/**", "e2e/**", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "react": "recommended",
+      "tanstackQuery": "recommended",
+      "playwright": "recommended",
+      "test": "recommended",
+      "tailwind": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "warn",
+        "useHookAtTopLevel": "error"
+      },
+      "a11y": {
+        "useKeyWithClickEvents": "warn",
+        "noStaticElementInteractions": "warn",
+        "noSvgWithoutTitle": "off",
+        "useButtonType": "warn",
+        "noAutofocus": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "error",
+        "noImportCycles": {
+          "level": "error",
+          "options": {
+            "ignoreTypes": false
+          }
+        }
+      },
+      "nursery": {
+        "noFloatingPromises": "error"
+      },
+      "style": {
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "localStorage": "Use safeStorage from @/lib/storage instead of raw localStorage.",
+              "sessionStorage": "Avoid raw sessionStorage; wrap storage access via @/lib/storage.",
+              "fetch": "Use the typed client in @/lib/api instead of raw fetch."
+            }
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+            }
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/lib/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "@/stores/**",
+                      "@/components/**",
+                      "@/features/**",
+                      "@/routes",
+                      "@/App",
+                      "@/main"
+                    ],
+                    "message": "Layer boundary: src/lib cannot import stores, components, features, routes, App, or main."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/stores/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/components/**", "@/features/**", "@/routes", "@/App", "@/main"],
+                    "message": "Layer boundary: src/stores cannot import components, features, routes, App, or main."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "@/routes", "@/App", "@/main"],
+                    "message": "Layer boundary: src/components cannot import features, routes, App, or main."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/shell/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "@/components/**",
+                      "!@/components/ui/**",
+                      "!@/components/shell/**",
+                      "!@/components/photo-viewer/PhotoViewer",
+                      "@/features/**",
+                      "@/routes",
+                      "@/App",
+                      "@/main"
+                    ],
+                    "message": "Layer boundary: src/components/shell may only import ui, shell, (lazy PhotoViewer), stores, and lib."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "@/components/**",
+                      "!@/components/ui/**",
+                      "@/features/**",
+                      "@/routes",
+                      "@/App",
+                      "@/main"
+                    ],
+                    "message": "Layer boundary: src/components/ui cannot import non-ui components, features, routes, App, or main."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/ui/icons.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/components/**", "@/features/**", "@/routes", "@/App", "@/main"],
+                    "message": "icons.ts may only re-export icons."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/portal/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/features/admin/**", "@/routes", "@/App", "@/main"],
+                    "message": "Layer boundary: features/portal cannot import features/admin, routes, App, or main."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/admin/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/features/portal/**", "@/routes", "@/App", "@/main"],
+                    "message": "Layer boundary: features/admin cannot import features/portal, routes, App, or main."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/routes.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react.",
+                  "@/App": "Layer boundary: routes.ts cannot import App.",
+                  "@/main": "Layer boundary: routes.ts cannot import main."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/App.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react.",
+                  "@/main": "Layer boundary: App.tsx cannot import main."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/lib/storage.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "sessionStorage": "Avoid raw sessionStorage; wrap storage access via @/lib/storage.",
+                  "fetch": "Use the typed client in @/lib/api instead of raw fetch."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/lib/api.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "localStorage": "Use safeStorage from @/lib/storage instead of raw localStorage.",
+                  "sessionStorage": "Avoid raw sessionStorage; wrap storage access via @/lib/storage."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/**/__tests__/**", "src/test-setup.ts", "e2e/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": "off",
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react": "Import icons from @/components/ui/icons instead of lucide-react."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  { "name": "zero_quality", "payload": { "quality": 0 } },
+  { "name": "quality_over_100", "payload": { "quality": 101 } },
+  { "name": "zero_width", "payload": { "width": 0 } },
+  { "name": "zero_height", "payload": { "height": 0 } },
+  { "name": "zero_thumbnail_max_dim", "payload": { "thumbnail_max_dim": 0 } },
+  { "name": "invalid_fit", "payload": { "fit": "stretch" } },
+  { "name": "invalid_format", "payload": { "format": "bmp" } },
+  { "name": "empty_image_watermark", "payload": { "watermark": { "kind": "image" } } },
+  { "name": "invalid_watermark_kind", "payload": { "watermark": { "kind": "video" } } },
+  { "name": "invalid_watermark_position", "payload": { "watermark": { "kind": "text", "text": "x", "position": "diagonal" } } }
+]

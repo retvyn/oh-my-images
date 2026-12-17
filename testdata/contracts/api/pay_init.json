@@ -1,0 +1,33 @@
+[
+  {
+    "payment_no": "PAY-20261211-0001",
+    "channel": "balance",
+    "status": "paid",
+    "expires_at": "2026-12-11T10:00:00Z"
+  },
+  {
+    "payment_no": "PAY-20261211-0002",
+    "action_type": "redirect",
+    "pay_url": "https://pay.example.com/checkout/redirect",
+    "channel": "epay",
+    "status": "initiated",
+    "expires_at": "2026-12-11T10:00:00Z"
+  },
+  {
+    "payment_no": "PAY-20261211-0003",
+    "action_type": "qr_code",
+    "pay_url": "https://pay.example.com/qr/demo123",
+    "qr_code": "weixin://wxpay/bizpayurl?pr=demo123",
+    "channel": "wechatpay",
+    "status": "initiated",
+    "expires_at": "2026-12-11T10:00:00Z"
+  },
+  {
+    "payment_no": "PAY-20261211-0004",
+    "action_type": "form_html",
+    "form_html": "\u003cform action=\"https://openapi.alipay.com/gateway.do\" method=\"POST\"\u003e\u003c/form\u003e",
+    "channel": "alipay",
+    "status": "initiated",
+    "expires_at": "2026-12-11T10:00:00Z"
+  }
+]

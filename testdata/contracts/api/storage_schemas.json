@@ -1,0 +1,556 @@
+[
+  {
+    "provider": "local",
+    "name": "Local Filesystem",
+    "description": "Store image files directly on local server disk or mounted volume",
+    "fields": [
+      {
+        "name": "root_dir",
+        "label": "Root Directory",
+        "type": "text",
+        "required": true,
+        "default": "./data/uploads",
+        "placeholder": "./data/uploads"
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "default": "/i",
+        "placeholder": "https://img.example.com/i"
+      }
+    ]
+  },
+  {
+    "provider": "s3",
+    "name": "AWS S3 / S3-Compatible (MinIO / B2)",
+    "description": "Standard Amazon S3, MinIO, Backblaze B2, and any S3-compatible object store",
+    "fields": [
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://s3.us-east-1.amazonaws.com",
+        "description": "S3-compatible API endpoint URL"
+      },
+      {
+        "name": "region",
+        "label": "Region",
+        "type": "text",
+        "required": true,
+        "default": "us-east-1",
+        "placeholder": "us-east-1"
+      },
+      {
+        "name": "bucket",
+        "label": "Bucket",
+        "type": "text",
+        "required": true,
+        "placeholder": "my-images-bucket"
+      },
+      {
+        "name": "access_key",
+        "label": "Access Key ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "secret_key",
+        "label": "Secret Access Key",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com",
+        "description": "Public base URL used to construct direct image links"
+      },
+      {
+        "name": "use_path_style",
+        "label": "Force Path-Style URL",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "custom_params",
+        "label": "Custom Put Parameters (JSON)",
+        "type": "json",
+        "required": false,
+        "default": "{}",
+        "placeholder": "{\"ACL\": \"\"}",
+        "description": "Extra headers/parameters (e.g., disable ACL for Backblaze B2)"
+      }
+    ]
+  },
+  {
+    "provider": "r2",
+    "name": "Cloudflare R2",
+    "description": "Zero-egress Cloudflare R2 object storage via S3-compatible API",
+    "fields": [
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://\u003caccount_id\u003e.r2.cloudflarestorage.com",
+        "description": "S3-compatible API endpoint URL"
+      },
+      {
+        "name": "region",
+        "label": "Region",
+        "type": "text",
+        "required": true,
+        "default": "auto",
+        "placeholder": "auto"
+      },
+      {
+        "name": "bucket",
+        "label": "Bucket",
+        "type": "text",
+        "required": true,
+        "placeholder": "my-images-bucket"
+      },
+      {
+        "name": "access_key",
+        "label": "Access Key ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "secret_key",
+        "label": "Secret Access Key",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com",
+        "description": "Public base URL used to construct direct image links"
+      },
+      {
+        "name": "use_path_style",
+        "label": "Force Path-Style URL",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "custom_params",
+        "label": "Custom Put Parameters (JSON)",
+        "type": "json",
+        "required": false,
+        "default": "{}",
+        "placeholder": "{\"ACL\": \"\"}",
+        "description": "Extra headers/parameters (e.g., disable ACL for Backblaze B2)"
+      }
+    ]
+  },
+  {
+    "provider": "oss",
+    "name": "Aliyun OSS",
+    "description": "Alibaba Cloud Object Storage Service via S3-compatible endpoint",
+    "fields": [
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://oss-cn-hangzhou.aliyuncs.com",
+        "description": "S3-compatible API endpoint URL"
+      },
+      {
+        "name": "region",
+        "label": "Region",
+        "type": "text",
+        "required": true,
+        "default": "oss-cn-hangzhou",
+        "placeholder": "oss-cn-hangzhou"
+      },
+      {
+        "name": "bucket",
+        "label": "Bucket",
+        "type": "text",
+        "required": true,
+        "placeholder": "my-images-bucket"
+      },
+      {
+        "name": "access_key",
+        "label": "Access Key ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "secret_key",
+        "label": "Secret Access Key",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com",
+        "description": "Public base URL used to construct direct image links"
+      },
+      {
+        "name": "use_path_style",
+        "label": "Force Path-Style URL",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "custom_params",
+        "label": "Custom Put Parameters (JSON)",
+        "type": "json",
+        "required": false,
+        "default": "{}",
+        "placeholder": "{\"ACL\": \"\"}",
+        "description": "Extra headers/parameters (e.g., disable ACL for Backblaze B2)"
+      }
+    ]
+  },
+  {
+    "provider": "cos",
+    "name": "Tencent Cloud COS",
+    "description": "Tencent Cloud Object Storage via S3-compatible endpoint",
+    "fields": [
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cos.ap-shanghai.myqcloud.com",
+        "description": "S3-compatible API endpoint URL"
+      },
+      {
+        "name": "region",
+        "label": "Region",
+        "type": "text",
+        "required": true,
+        "default": "ap-shanghai",
+        "placeholder": "ap-shanghai"
+      },
+      {
+        "name": "bucket",
+        "label": "Bucket",
+        "type": "text",
+        "required": true,
+        "placeholder": "my-images-bucket"
+      },
+      {
+        "name": "access_key",
+        "label": "Access Key ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "secret_key",
+        "label": "Secret Access Key",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com",
+        "description": "Public base URL used to construct direct image links"
+      },
+      {
+        "name": "use_path_style",
+        "label": "Force Path-Style URL",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "custom_params",
+        "label": "Custom Put Parameters (JSON)",
+        "type": "json",
+        "required": false,
+        "default": "{}",
+        "placeholder": "{\"ACL\": \"\"}",
+        "description": "Extra headers/parameters (e.g., disable ACL for Backblaze B2)"
+      }
+    ]
+  },
+  {
+    "provider": "qiniu",
+    "name": "Qiniu Kodo",
+    "description": "Qiniu Cloud Object Storage via S3-compatible endpoint",
+    "fields": [
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://s3.cn-east-1.qiniucs.com",
+        "description": "S3-compatible API endpoint URL"
+      },
+      {
+        "name": "region",
+        "label": "Region",
+        "type": "text",
+        "required": true,
+        "default": "cn-east-1",
+        "placeholder": "cn-east-1"
+      },
+      {
+        "name": "bucket",
+        "label": "Bucket",
+        "type": "text",
+        "required": true,
+        "placeholder": "my-images-bucket"
+      },
+      {
+        "name": "access_key",
+        "label": "Access Key ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "secret_key",
+        "label": "Secret Access Key",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com",
+        "description": "Public base URL used to construct direct image links"
+      },
+      {
+        "name": "use_path_style",
+        "label": "Force Path-Style URL",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "custom_params",
+        "label": "Custom Put Parameters (JSON)",
+        "type": "json",
+        "required": false,
+        "default": "{}",
+        "placeholder": "{\"ACL\": \"\"}",
+        "description": "Extra headers/parameters (e.g., disable ACL for Backblaze B2)"
+      }
+    ]
+  },
+  {
+    "provider": "upyun",
+    "name": "Upyun USS",
+    "description": "Upyun Storage Service via REST API",
+    "fields": [
+      {
+        "name": "bucket",
+        "label": "Service Name (Bucket)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "operator",
+        "label": "Operator Name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "password",
+        "label": "Operator Password",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "endpoint",
+        "label": "API Endpoint",
+        "type": "text",
+        "required": false,
+        "default": "https://v0.api.upyun.com",
+        "placeholder": "https://v0.api.upyun.com"
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com"
+      }
+    ]
+  },
+  {
+    "provider": "sftp",
+    "name": "SFTP (SSH)",
+    "description": "Remote Linux/POSIX storage over SSH SFTP protocol",
+    "fields": [
+      {
+        "name": "host",
+        "label": "Host",
+        "type": "text",
+        "required": true,
+        "placeholder": "sftp.example.com"
+      },
+      {
+        "name": "port",
+        "label": "Port",
+        "type": "number",
+        "required": true,
+        "default": 22
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "password",
+        "required": false,
+        "description": "Optional if Private Key is configured"
+      },
+      {
+        "name": "private_key",
+        "label": "SSH Private Key (PEM)",
+        "type": "pem_file",
+        "required": false
+      },
+      {
+        "name": "passphrase",
+        "label": "Private Key Passphrase",
+        "type": "password",
+        "required": false
+      },
+      {
+        "name": "host_key",
+        "label": "SSH Host Public Key or SHA256 Fingerprint",
+        "type": "text",
+        "required": true,
+        "placeholder": "SHA256:... or ssh-ed25519 AAAA..."
+      },
+      {
+        "name": "root_dir",
+        "label": "Remote Root Directory",
+        "type": "text",
+        "required": true,
+        "default": "/var/www/uploads"
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://static.example.com"
+      }
+    ]
+  },
+  {
+    "provider": "ftp",
+    "name": "FTP / FTPS",
+    "description": "Legacy FTP or explicit FTPS remote file storage",
+    "fields": [
+      {
+        "name": "host",
+        "label": "Host",
+        "type": "text",
+        "required": true,
+        "placeholder": "ftp.example.com"
+      },
+      {
+        "name": "port",
+        "label": "Port",
+        "type": "number",
+        "required": true,
+        "default": 21
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "use_tls",
+        "label": "Enable Explicit TLS (FTPS)",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "root_dir",
+        "label": "Remote Root Directory",
+        "type": "text",
+        "required": true,
+        "default": "/uploads"
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://static.example.com"
+      }
+    ]
+  },
+  {
+    "provider": "webdav",
+    "name": "WebDAV",
+    "description": "HTTP/HTTPS WebDAV storage backend",
+    "fields": [
+      {
+        "name": "endpoint",
+        "label": "WebDAV URL",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://dav.example.com/dav"
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "root_dir",
+        "label": "Remote Prefix",
+        "type": "text",
+        "required": false,
+        "default": "/"
+      },
+      {
+        "name": "url_prefix",
+        "label": "Public URL Prefix",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://cdn.example.com"
+      }
+    ]
+  }
+]

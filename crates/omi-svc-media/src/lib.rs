@@ -1,0 +1,56 @@
+//! User-facing, media-pipeline, moderation, AI-task, and Zip64 photo-export services.
+
+pub mod ai_task;
+pub mod album;
+pub mod auth;
+pub mod common;
+pub mod explore;
+pub mod factory;
+pub mod moderation;
+pub mod oauth;
+pub mod orphan;
+pub mod photo;
+pub mod photo_exporter;
+pub mod rehandle;
+pub mod report;
+pub mod share;
+pub mod token;
+pub mod upload;
+
+pub use ai_task::AITaskService;
+pub use album::AlbumService;
+pub use auth::{AuthService, AuthenticatedPat, CachedSessionUser, RegisterRequest};
+pub use common::{
+    JOB_TYPE_AI_TASK, JOB_TYPE_DELETE_ORPHAN_BLOB, JOB_TYPE_PHOTO_EXPORT, JOB_TYPE_PHOTO_REHANDLE,
+    JOB_TYPE_PHOTO_SCAN, OrphanBlobTarget, STRICT_PUBLIC_PHOTO_FILTER, fnv1a_64,
+    sanitize_public_exif,
+};
+pub use explore::{
+    ExplorePhotoItem, ExploreService, PopularTag, PublicProfileStats, PublicProfileUser,
+    UserPublicProfile,
+};
+pub use factory::{
+    DecryptedDriverRecord, DriverFactory, DriverRecord, DriverTestResult, StorageFactory,
+    map_driver_err, map_storage_err,
+};
+pub use moderation::ModerationService;
+pub use oauth::{OAuthCallbackOutcome, OAuthCompleteRequest, OAuthService};
+pub use orphan::OrphanService;
+pub use photo::{
+    AdminPhotoFilter, AdminPhotoItem, DeliveryRecord, PhotoListFilter, PhotoService,
+    PhotoUpdatePatch, PublicStats,
+};
+pub use photo_exporter::{
+    DEFAULT_CHECKPOINT_INTERVAL, DEFAULT_MULTIPART_PART_SIZE, DownloadTarget, PhotoExporter,
+    StageCheckpointHook, UploadPartHook, sanitize_csv_cell,
+};
+pub use rehandle::{
+    AvailableHandleDriver, PhotoRehandleJobPayload, RehandleBatchStatus, RehandleService,
+};
+pub use report::ReportService;
+pub use share::{ShareService, ShareUpsertRequest};
+pub use token::TokenService;
+pub use upload::{
+    PrecheckRequest, PrecheckResult, SlotGuard, StagedUpload, UploadRequest, UploadService,
+    UploadStager, parse_handle_driver_options,
+};

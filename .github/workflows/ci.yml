@@ -1,0 +1,382 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  DOCKER_BUILD_SUMMARY: "false"
+  DOCKER_BUILD_RECORD_UPLOAD: "false"
+  TLA_CACHE_KEY: tla2tools-v1.7.4-936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+
+concurrency:
+  group: ci-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
+
+jobs:
+  static-rust:
+    name: Stage 1a — Rust Static, Deny, Machete & Deploy Gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install nasm (x86_64 ravif/asm readiness)
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get -o Acquire::Retries=3 update && sudo apt-get install -y --no-install-recommends nasm
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
+
+      - name: Rust fmt & clippy
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: cargo-deny
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          arguments: --all-features --locked
+          command: check advisories bans licenses sources
+
+      - name: Install cargo-machete
+        uses: taiki-e/install-action@213ccc1a076163c093f914550b94feb90fab916d # v2.79.2
+        with:
+          tool: cargo-machete
+
+      - name: Check unused Rust dependencies (cargo-machete)
+        run: cargo machete --with-metadata
+
+      - name: Check deploy/install.sh (shellcheck, parity, dry-run)
+        run: make check-deploy
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  static-web:
+    name: Stage 1b — Frontend Static & ast-grep Gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Frontend install, audit, typecheck, Biome & knip
+        run: |
+          test "$(pnpm --version)" = "12.29.0"
+          pnpm --dir web install --frozen-lockfile
+          pnpm --dir web audit --prod --audit-level=high
+          pnpm --dir web typecheck
+          pnpm --dir web exec biome check --error-on-warnings .
+          pnpm --dir web exec knip
+
+      - name: ast-grep structural rules & self-tests
+        run: |
+          pnpm dlx --package=@ast-grep/cli@0.51.4 ast-grep scan
+          pnpm dlx --package=@ast-grep/cli@0.51.4 ast-grep test --skip-snapshot-tests
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  unit:
+    name: Stage 2a — Fast Unit & Contract Tests
+    runs-on: ubuntu-24.04
+    needs: [static-rust, static-web]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install nasm (x86_64 ravif/asm readiness)
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get -o Acquire::Retries=3 update && sudo apt-get install -y --no-install-recommends nasm
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Frontend dependencies
+        run: pnpm --dir web install --frozen-lockfile
+
+      - name: Fast Rust & Web unit/contract tests (no DB)
+        run: make test-fast
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  tlc:
+    name: Stage 2b — Formal Verification (TLA+ & Z3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Cache tla2tools.jar
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/tla2tools.jar
+          key: ${{ env.TLA_CACHE_KEY }}
+
+      - name: Run TLA+ model checks & non-vacuity witnesses
+        run: |
+          make tlc
+          make tlc-non-vacuous
+
+      - name: Cache Z3 Python virtualenv
+        id: z3-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/z3-venv
+          key: ${{ runner.os }}-ubuntu2404-z3-venv-v2
+
+      - name: Install z3-solver (if not cached or incompatible)
+        run: |
+          if ! .cache/z3-venv/bin/python -c "import z3" >/dev/null 2>&1; then
+            rm -rf .cache/z3-venv
+            python3 -m venv .cache/z3-venv
+            .cache/z3-venv/bin/pip install --quiet --upgrade pip z3-solver
+          fi
+
+      - name: Run Z3 SMT proofs
+        run: PYTHON=.cache/z3-venv/bin/python make z3
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  e2e-mocked:
+    name: Stage 2c — Frontend Playwright E2E (Mocked UI Specs)
+    runs-on: ubuntu-24.04
+    needs: [static-web]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install frontend dependencies & resolve Playwright version
+        id: pw-ver
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          ver="$(node -p "require('./web/node_modules/@playwright/test/package.json').version")"
+          echo "version=${ver}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium browser
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ steps.pw-ver.outputs.version }}
+
+      - name: Install Chromium (or OS deps on cache hit)
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            pnpm --dir web exec playwright install-deps chromium
+          else
+            pnpm --dir web exec playwright install --with-deps chromium
+          fi
+
+      - name: Build frontend & run Playwright UI specs
+        run: |
+          pnpm --dir web build
+          pnpm --dir web exec playwright test
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  integration:
+    name: Stage 3a — PG19/DuckLake Integration, Invariants & Real-Stack E2E
+    runs-on: ubuntu-24.04
+    needs: [static-rust, static-web, unit]
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: pgduckdb/pgduckdb:19-v1.2.3@sha256:81a55c74376c6f855fa9d34c1603e374911cc8458956e85dc6ad3052a1214ecc
+        env:
+          POSTGRES_DB: omi_test
+          POSTGRES_USER: omi
+          POSTGRES_PASSWORD: omi_test_pass
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd="pg_isready -U omi -d omi_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      OMI_TEST_DATABASE_URL: postgres://omi:omi_test_pass@127.0.0.1:55432/omi_test?sslmode=disable
+      TEST_DATABASE_URL: postgres://omi:omi_test_pass@127.0.0.1:55432/omi_test?sslmode=disable
+      OMI_TEST_DSN: postgres://omi:omi_test_pass@127.0.0.1:55432/omi_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install nasm (x86_64 ravif/asm readiness)
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get -o Acquire::Retries=3 update && sudo apt-get install -y --no-install-recommends nasm
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Prepare PG19 lakehouse directory & real-E2E database
+        run: |
+          docker exec -u 0 "${{ job.services.postgres.id }}" sh -c 'mkdir -p /var/lib/lakehouse && chown -R postgres:postgres /var/lib/lakehouse'
+          docker exec "${{ job.services.postgres.id }}" psql -U omi -d postgres -c 'CREATE DATABASE omi_e2e_real OWNER omi'
+
+      - name: Build unified single binary & embedded frontend
+        run: make build
+
+      - name: Resolve Playwright version
+        id: pw-ver
+        run: |
+          ver="$(node -p "require('./web/node_modules/@playwright/test/package.json').version")"
+          echo "version=${ver}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium browser
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ steps.pw-ver.outputs.version }}
+
+      - name: Run full Rust workspace integration & E2E suite
+        run: cargo test --workspace --locked
+
+      - name: Check DB invariants CLI
+        run: |
+          set -euo pipefail
+          DATABASE_URL="$OMI_TEST_DATABASE_URL" ./bin/oh-my-images migrate
+          ./bin/oh-my-images check-invariants --dsn "$OMI_TEST_DATABASE_URL"
+
+      - name: Run unmocked real-binary vertical stack Playwright E2E
+        run: |
+          set -euo pipefail
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            pnpm --dir web exec playwright install-deps chromium
+          else
+            pnpm --dir web exec playwright install --with-deps chromium
+          fi
+          tmp_data="$(mktemp -d)"
+          trap 'kill "${srv_pid:-}" 2>/dev/null || true; rm -rf "$tmp_data"' EXIT
+          OMI_DATA_DIR="$tmp_data" OMI_ENV_FILE="$tmp_data/.env" OMI_ADDR="127.0.0.1:18080" \
+            OMI_REQUIRE_INSTALL_TOKEN="false" OMI_SHUTDOWN_DRAIN_DELAY_MS="0" \
+            ./bin/oh-my-images serve --web-dir="" &
+          srv_pid=$!
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/healthz >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 0.5
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "oh-my-images did not become healthy on 127.0.0.1:18080" >&2
+            exit 1
+          fi
+          E2E_REAL_BACKEND=1 E2E_BASE_URL="http://127.0.0.1:18080" \
+            E2E_PG_HOST="127.0.0.1" E2E_PG_PORT="55432" E2E_PG_USER="omi" \
+            E2E_PG_PASS="omi_test_pass" E2E_PG_DB="omi_e2e_real" \
+            pnpm --dir web exec playwright test e2e/real_backend.spec.ts --grep @install
+          docker exec "${{ job.services.postgres.id }}" psql -U omi -d omi_e2e_real \
+            -c "UPDATE settings SET payload = 'false'::jsonb WHERE \"group\" = 'auth' AND name = 'captcha_enabled'; SELECT pg_notify('omi_settings_changed', 'auth:captcha_enabled');"
+          cap_off=0
+          for _ in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:18080/api/v2/configs | grep -q '"captcha_enabled":false'; then
+              cap_off=1
+              break
+            fi
+            sleep 0.2
+          done
+          test "$cap_off" -eq 1
+          E2E_REAL_BACKEND=1 E2E_BASE_URL="http://127.0.0.1:18080" \
+            E2E_PG_HOST="127.0.0.1" E2E_PG_PORT="55432" E2E_PG_USER="omi" \
+            E2E_PG_PASS="omi_test_pass" E2E_PG_DB="omi_e2e_real" \
+            pnpm --dir web exec playwright test e2e/real_backend.spec.ts --grep @app
+          ./bin/oh-my-images check-invariants --dsn "postgres://omi:omi_test_pass@127.0.0.1:55432/omi_e2e_real?sslmode=disable"
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  docker-budget:
+    name: Stage 3b — Docker Debian-Slim Image (< 160MB Budget)
+    runs-on: ubuntu-24.04
+    needs: [static-rust, static-web, unit]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build Docker image & enforce < 160MB budget
+        run: |
+          sde="$(git log -1 --pretty=%ct)"
+          docker build -f deploy/Dockerfile \
+            --build-arg VERSION="${{ github.sha }}" \
+            --build-arg SOURCE_DATE_EPOCH="$sde" \
+            -t oh-my-images:ci .
+          size="$(docker image inspect --format '{{.Size}}' oh-my-images:ci)"
+          echo "Docker image size: ${size} bytes (limit: 167772160)"
+          test "$size" -lt 167772160
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'

@@ -1,0 +1,51 @@
+[package]
+name = "omi-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Axum 0.8 HTTP server, middleware, thin REST handlers, delivery/cloud transform, and embedded SPA for Oh-My-Images"
+
+[features]
+test-utils = []
+
+[dependencies]
+omi-core.workspace = true
+omi-drivers.workspace = true
+omi-media.workspace = true
+omi-storage.workspace = true
+omi-svc-admin.workspace = true
+omi-svc-media.workspace = true
+
+axum = { workspace = true, features = ["multipart"] }
+bytes.workspace = true
+chrono = { workspace = true, features = ["serde"] }
+futures-util.workspace = true
+include_dir.workspace = true
+mime_guess.workspace = true
+moka = { workspace = true, features = ["sync"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+subtle.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "sync", "time", "net", "fs", "io-util"] }
+tokio-stream = { workspace = true, features = ["sync"] }
+tokio-util = { workspace = true, features = ["io"] }
+tower-http = { workspace = true, features = ["cors", "catch-panic", "fs", "compression-br", "compression-gzip"] }
+tracing.workspace = true
+url.workspace = true
+uuid = { workspace = true, features = ["serde", "v4", "v7"] }
+
+[dev-dependencies]
+omi-core = { workspace = true, features = ["test-utils"] }
+omi-server = { path = ".", features = ["test-utils"] }
+hex.workspace = true
+image = { workspace = true, features = ["png"] }
+proptest.workspace = true
+reqwest = { workspace = true, features = ["rustls-no-provider", "cookies", "json", "multipart"] }
+sha2.workspace = true
+tempfile.workspace = true
+tokio-postgres.workspace = true
+zip = { workspace = true, features = ["deflate"] }
+
+[lints]
+workspace = true

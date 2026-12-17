@@ -1,0 +1,125 @@
+name: Nightly Security, Formal & Release-Perf Gates
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOCKER_BUILD_SUMMARY: "false"
+  DOCKER_BUILD_RECORD_UPLOAD: "false"
+  TLA_CACHE_KEY: tla2tools-v1.7.4-936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+
+jobs:
+  advisories:
+    name: Nightly Supply-Chain Advisories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          arguments: --all-features --locked
+          command: check advisories bans licenses sources
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Frontend production audit
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          pnpm --dir web audit --prod --audit-level=high
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  perf-release:
+    name: Nightly Release-Mode Benchmarks (All 6 Suites)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install nasm (x86_64 ravif/asm readiness)
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get -o Acquire::Retries=3 update && sudo apt-get install -y --no-install-recommends nasm
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
+
+      - name: Run release-mode core, driver, storage, media, admin & delivery benchmarks
+        run: make perf-release
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  proptest-deep:
+    name: Nightly Deep Property Tests (PROPTEST_CASES=256)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PROPTEST_CASES: "256"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install nasm (x86_64 ravif/asm readiness)
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get -o Acquire::Retries=3 update && sudo apt-get install -y --no-install-recommends nasm
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
+
+      - name: Run DB-free Rust property suites at 256 cases
+        run: |
+          cargo test --locked -p omi-net
+          cargo test --locked -p omi-media -- --skip perf_ --skip bench_
+          cargo test --locked -p omi-storage -p omi-drivers -- --skip perf_ --skip bench_
+          cargo test --locked -p omi-core -p omi-svc-admin -- --skip live_pg19_ --skip perf_ --skip bench_
+          cargo test --locked -p omi-svc-media --test bug_regressions_props -- --skip live_pg19_
+          cargo test --locked -p omi-server --test bug_regressions_props -- --skip live_pg19_ --skip prop_05_ --skip prop_07_ --skip prop_10_
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'
+
+  tlc-fault-toggles:
+    name: Nightly TLA+ Fault-Toggle Refutation (41+ Toggles)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Cache tla2tools.jar
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/tla2tools.jar
+          key: ${{ env.TLA_CACHE_KEY }}
+
+      - name: Flip every TLA+ fault toggle to FALSE and assert TLC violation
+        run: make tlc-fault-toggles
+
+      - name: Suppress step summary
+        if: always()
+        run: '[ -z "${GITHUB_STEP_SUMMARY:-}" ] || : > "$GITHUB_STEP_SUMMARY"'

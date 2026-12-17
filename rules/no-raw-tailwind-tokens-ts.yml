@@ -1,0 +1,23 @@
+id: no-raw-tailwind-tokens-ts
+language: typescript
+severity: error
+message: "Use @theme inline semantic tokens in web/src/** (no raw Tailwind palette scales or black/white; no arbitrary #/rgb/rgba/hsl/hsla/oklch/oklab colors; no text-[8px]-text-[11px]; no shadow-card; no fractional or non-4px-multiple px spacing utilities; no font-bold/extrabold/black; no rounded-2xl/3xl; no removed legacy classes)"
+files:
+  - "web/src/**"
+ignores:
+  - "web/src/locales/**"
+rule:
+  any:
+    - kind: string_fragment
+    - kind: template_string
+  all:
+    - any:
+        - regex: "(^|\\s|:|`|'|\"|\\})(bg|text|border|ring|from|via|to|fill|stroke|divide|outline|accent|caret|decoration|shadow)-((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|100|200|300|400|500|600|700|800|900|950)|black|white)(\\b|/)"
+        - regex: "(^|\\s|:|`|'|\"|\\})(bg|text|border|ring|from|via|to|fill|stroke|divide|outline|accent|caret|decoration|shadow)-\\[(#|rgb\\(|rgba\\(|hsl\\(|hsla\\(|oklch\\(|oklab\\()"
+        - regex: "(^|\\s|:|`|'|\"|\\})text-\\[(8|9|10|11)px\\]"
+        - regex: "(^|\\s|:|`|'|\"|\\})shadow-card\\b"
+        - regex: "(^|\\s|:|`|'|\"|\\})-?(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|min-h|max-w|max-h|inset|inset-x|inset-y|top|right|bottom|left|scroll-m|scroll-mx|scroll-my|scroll-mt|scroll-mr|scroll-mb|scroll-ml|scroll-p|scroll-px|scroll-py|scroll-pt|scroll-pr|scroll-pb|scroll-pl|translate-x|translate-y)-[0-9]+\\.[0-9]+\\b"
+        - regex: "(^|\\s|:|`|'|\"|\\})-?(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|inset|inset-x|inset-y|top|right|bottom|left|scroll-m|scroll-mx|scroll-my|scroll-mt|scroll-mr|scroll-mb|scroll-ml|scroll-p|scroll-px|scroll-py|scroll-pt|scroll-pr|scroll-pb|scroll-pl|translate-x|translate-y)-\\[-?(?:[0-9]*\\.[0-9]+|[0-9]*[13579]|[26]|[0-9]*[02468][26]|[0-9]*[13579][048])px\\]"
+        - regex: "(^|\\s|:|`|'|\"|\\})font-(bold|extrabold|black)\\b"
+        - regex: "(^|\\s|:|`|'|\"|\\})rounded-(2xl|3xl)\\b"
+        - regex: "(^|\\s|:|`|'|\"|\\}|-)(type-exhibition|type-ghost-mark|text-ghost-mark|marquee-mask|marquee-track|aperture-frame|aperture-mark|accent-mark|accent-tint|font-display|inset-well|sheet-rule|omi-aperture)(\\b|-|/)"

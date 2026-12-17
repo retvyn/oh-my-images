@@ -1,0 +1,36 @@
+id: no-handler-raw-sql
+valid:
+  - |
+    use crate::state::AppState;
+    async fn ok_handler(state: AppState) { let _ = state.is_installed(); }
+invalid:
+  - |
+    use omi_core::db::PgPool;
+  - |
+    use omi_core::{config::EnvConfig, db};
+  - |
+    use omi_core::db::DbExt;
+  - |
+    use tokio_postgres::Row;
+  - |
+    fn takes_client(_c: PgClient) {}
+  - |
+    async fn bad_sql(c: &Client) { let _ = c.query("SELECT 1", &[]).await; }
+  - |
+    async fn bad_macro(c: &Pool) { let _ = sql!(opt c, "SELECT 1"); }
+  - |
+    async fn bad_dbext(c: &Pool) { let _ = c.q_all("SELECT 1", &[]).await; }
+  - |
+    async fn bad_cached(c: &Client) { let _ = c.prepare_cached("SELECT 1").await; }
+  - |
+    async fn bad_tx(c: &mut Client) { let _ = c.transaction().await; }
+---
+id: no-handler-raw-sql-deferred
+valid:
+  - |
+    async fn ok_svc(svc: &Svc) { let _ = svc.ping().await; }
+invalid:
+  - |
+    async fn legacy(c: &Pool) { let _ = c.q_all("SELECT 1", &[]).await; }
+  - |
+    async fn legacy_exec(c: &Client) { let _ = c.execute("INSERT INTO t VALUES (1)", &[]).await; }

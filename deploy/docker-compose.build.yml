@@ -1,0 +1,11 @@
+# Local source-build overlay for Oh-My-Images.
+# Usage:
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.build.yml up -d --build
+services:
+  app:
+    image: ${OMI_IMAGE:-oh-my-images:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        VERSION: ${OMI_VERSION:-local}

@@ -1,0 +1,18 @@
+{
+  "width": 1200,
+  "height": 800,
+  "fit": "cover",
+  "format": "webp",
+  "quality": 82,
+  "strip_exif": true,
+  "compute_hashes": true,
+  "thumbnail_max_dim": 400,
+  "watermark": {
+    "kind": "text",
+    "text": "Oh-My-Images",
+    "position": "bottom-right",
+    "opacity": 0.65,
+    "angle": -30,
+    "font_size": 24
+  }
+}

@@ -1,0 +1,55 @@
+id: no-raw-tailwind-tokens-tsx
+valid:
+  - |
+    export const Card = () => <div className="bg-card text-foreground border border-border ring-ring outline-ring fill-current stroke-current decoration-border p-4 shadow-key" />;
+  - |
+    export const SafeVar = () => <div className="outline-[var(--ring)] bg-[var(--background)] font-medium font-semibold rounded-xl rounded-card" />;
+  - |
+    export const SpacingOk = () => <div className="border-px h-px w-px gap-px -mr-px -mb-px pt-[0.06em] p-[16px] max-w-[1360px] gap-inline-loose p-card-sm inset-cell" />;
+invalid:
+  - |
+    export const BadPalette = () => <div className="bg-blue-500 text-gray-100" />;
+  - |
+    export const BadWhite = () => <div className="hover:bg-white dark:border-black/20" />;
+  - |
+    export const BadHex = () => <div className="text-[rgb(0,0,0)]" />;
+  - |
+    export const BadOklch = () => <div className="outline-[oklch(0.65_0.15_25)]" />;
+  - |
+    export const BadDeco = () => <a className="decoration-[#ff6363]" />;
+  - |
+    export const BadRingFillStroke = () => <svg className="ring-white fill-[#000] stroke-black" />;
+  - |
+    export const BadText = () => <span className="text-[11px]" />;
+  - |
+    export const BadText9 = () => <span className="text-[9px]" />;
+  - |
+    export const BadShadow = () => <div className="shadow-card" />;
+  - |
+    export const BadHalfStep = () => <div className="gap-1.5" />;
+  - |
+    export const BadBold = () => <h1 className="font-bold">x</h1>;
+  - |
+    export const BadExtraBold = () => <h1 className="font-extrabold">x</h1>;
+  - |
+    export const BadBlack = () => <h1 className="font-black">x</h1>;
+  - |
+    export const BadRadius2xl = () => <div className="rounded-2xl" />;
+  - |
+    export const BadRadius3xl = () => <div className="rounded-3xl" />;
+  - |
+    export const BadLegacyExhibition = () => <h1 className="type-exhibition">x</h1>;
+  - |
+    export const BadLegacyAperture = () => <div className="aperture-frame aperture-mark" />;
+  - |
+    export const BadLegacyAccent = () => <span className="text-accent-mark bg-accent-tint" />;
+  - |
+    export const BadLegacyMisc = () => <div className="font-display inset-well sheet-rule animate-omi-aperture-in" />;
+  - |
+    export const BadFrac = () => <div className="mt-0.25" />;
+  - |
+    export const BadOffGridPx = () => <div className="gap-[10px]" />;
+  - |
+    export const BadOffGridInset = () => <div className="top-[-6px]" />;
+  - |
+    export const BadGhostMark = () => <p className="text-ghost-mark marquee-mask">x</p>;

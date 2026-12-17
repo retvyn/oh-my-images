@@ -1,0 +1,15 @@
+id: no-env-var-outside-config
+valid:
+  - |
+    fn ok(cfg: &EnvConfig) -> &str { &cfg.data_dir }
+  - |
+    const V: Option<&str> = option_env!("OMI_VERSION");
+invalid:
+  - |
+    fn bad1() { let _ = std::env::var("FOO"); }
+  - |
+    fn bad2() { let _ = ::std::env::var_os("BAR"); }
+  - |
+    use std::env::{self, var};
+  - |
+    fn bad3() { let _ = env::var("BAZ"); }

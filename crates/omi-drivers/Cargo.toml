@@ -1,0 +1,38 @@
+[package]
+name = "omi-drivers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Pluggable functional drivers (mail, sms, oauth, payment, scan, ai) and SSRF-safe HTTP utilities for Oh-My-Images"
+
+[dependencies]
+aes-gcm.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+hex.workspace = true
+hmac.workspace = true
+lettre = { workspace = true, features = ["tokio1-rustls-tls", "smtp-transport", "builder", "hostname", "pool"] }
+md-5.workspace = true
+omi-net.workspace = true
+rand.workspace = true
+reqwest = { workspace = true, features = ["rustls-no-provider", "http2", "json", "multipart"] }
+rsa = { workspace = true, features = ["pkcs1v15", "encoding"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha1 = { workspace = true, features = ["oid"] }
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net", "sync", "time", "io-util"] }
+url.workspace = true
+uuid = { workspace = true, features = ["v4"] }
+x509-parser.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

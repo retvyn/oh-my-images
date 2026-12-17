@@ -1,0 +1,39 @@
+# Binaries and build outputs
+/bin/
+/target/
+*.exe
+*.test
+*.out
+coverage.txt
+
+# Runtime data, locks, and environment secrets
+/data/
+/lakehouse/
+/deploy/data/
+/deploy/lakehouse/
+/crates/omi-server/data/
+.env
+.env.local
+deploy/.env
+*.sock
+
+# Frontend dependencies & build output (keep web/pnpm-lock.yaml)
+/web/node_modules/
+/web/dist/
+/web/.vite/
+/web/test-results/
+/web/playwright-report/
+
+# Embedded frontend assets copied during make build (keep placeholder index.html)
+/crates/omi-server/webdist/*
+!/crates/omi-server/webdist/index.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local verification caches & TLA+ tooling
+.cache/
+tools/tla2tools.jar

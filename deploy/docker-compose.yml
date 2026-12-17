@@ -1,0 +1,64 @@
+name: oh-my-images
+
+services:
+  postgres:
+    image: pgduckdb/pgduckdb:19-v1.2.3@sha256:81a55c74376c6f855fa9d34c1603e374911cc8458956e85dc6ad3052a1214ecc
+    container_name: omi-postgres
+    user: "0:0" # Ensure /var/lib/lakehouse ownership is set before docker-entrypoint.sh drops to postgres via gosu
+    shm_size: 256mb
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-oh_my_images}
+      POSTGRES_USER: ${POSTGRES_USER:-omi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - "mkdir -p /var/lib/lakehouse && chown -R postgres:postgres /var/lib/lakehouse && exec docker-entrypoint.sh postgres"
+    volumes:
+      # PostgreSQL 18/19 official images store data at PGDATA=/var/lib/postgresql/19/docker;
+      # mounting /var/lib/postgresql preserves the cluster across restarts cleanly.
+      - pgdata:/var/lib/postgresql
+      - omi_lakehouse:/var/lib/lakehouse
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-omi} -d ${POSTGRES_DB:-oh_my_images}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    image: ${OMI_IMAGE:-ghcr.io/retvyn/oh-my-images:latest}
+    container_name: omi-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${OMI_BIND_ADDR:-127.0.0.1}:${OMI_PORT:-8080}:8080"
+    environment:
+      APP_ENV: "${APP_ENV:-production}"
+      OMI_ADDR: ":8080"
+      OMI_DATA_DIR: "/app/data"
+      OMI_ENV_FILE: "/app/data/.env"
+      OMI_SITE_URL: "${OMI_SITE_URL:-}"
+      OMI_TRUSTED_PROXIES: "${OMI_TRUSTED_PROXIES:-}"
+      OMI_MAX_PIXELS: "${OMI_MAX_PIXELS:-100000000}"
+      OMI_MEDIA_CONCURRENCY: "${OMI_MEDIA_CONCURRENCY:-0}"
+      OMI_LAKEHOUSE_PATH: "/var/lib/lakehouse"
+      OMI_ALLOW_THEME_IMPORT: "${OMI_ALLOW_THEME_IMPORT:-false}"
+      OMI_REQUIRE_INSTALL_TOKEN: "${OMI_REQUIRE_INSTALL_TOKEN:-true}"
+      OMI_METRICS_TOKEN: "${OMI_METRICS_TOKEN:-}"
+      OMI_DB_IDLE_IN_TX_TIMEOUT_MS: "${OMI_DB_IDLE_IN_TX_TIMEOUT_MS:-30000}"
+    volumes:
+      - omi_data:/app/data
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/oh-my-images", "healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  omi_lakehouse:
+  omi_data:

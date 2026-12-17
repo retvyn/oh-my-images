@@ -1,0 +1,28 @@
+[package]
+name = "omi-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "DB-free SSRF-safe HTTP client pool, SigV4 signing, schema parsing, and secret masking for Oh-My-Images"
+
+[dependencies]
+chrono.workspace = true
+hex.workspace = true
+hmac.workspace = true
+moka = { workspace = true, features = ["sync"] }
+reqwest = { workspace = true, features = ["rustls-no-provider", "http2"] }
+rustls = { workspace = true, features = ["ring"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net", "time"] }
+url.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "io-util"] }
+
+[lints]
+workspace = true

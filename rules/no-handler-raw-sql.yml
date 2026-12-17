@@ -1,0 +1,79 @@
+id: no-handler-raw-sql
+language: rust
+severity: error
+message: "HTTP handlers must not import tokio_postgres/deadpool_postgres/omi_core::db/DbExt, invoke sql!, touch PgPool, or execute raw SQL; delegate to service layer"
+files:
+  - "crates/omi-server/src/handler/**"
+  - "crates/omi-server/src/access_log.rs"
+  - "bins/oh-my-images/src/**/*.rs"
+ignores:
+  # Deferred to Wave 2.2 once remaining direct SQL moves into service layer (tracked by warning rule below).
+  - "crates/omi-server/src/access_log.rs"
+  - "bins/oh-my-images/src/lib.rs"
+rule:
+  any:
+    - kind: use_declaration
+      regex: \b(tokio_postgres|deadpool_postgres|omi_core::db|omi_core::\{[^;]*\bdb\b|PgPool|PgClient|PgGenericClient|PgTx|DbExt)\b
+    - kind: scoped_identifier
+      regex: ^(::)?(tokio_postgres|deadpool_postgres|omi_core::db|omi_svc_media::sql)(::|$)
+    - kind: scoped_type_identifier
+      regex: ^(::)?(tokio_postgres|deadpool_postgres|omi_core::db)(::|$)
+    - kind: type_identifier
+      regex: ^(PgPool|PgClient|PgGenericClient|PgTx)$
+    - pattern: sql!($$$)
+    - pattern: $MOD::sql!($$$)
+    - pattern: $CLIENT.query($SQL, $PARAMS)
+    - pattern: $CLIENT.query_one($SQL, $PARAMS)
+    - pattern: $CLIENT.query_opt($SQL, $PARAMS)
+    - pattern: $CLIENT.query_raw($SQL, $PARAMS)
+    - pattern: $CLIENT.query_typed($SQL, $PARAMS)
+    - pattern: $CLIENT.query_typed_raw($SQL, $PARAMS)
+    - pattern: $CLIENT.query_portal($PORTAL, $MAX_ROWS)
+    - pattern: $CLIENT.query_portal_raw($PORTAL, $MAX_ROWS)
+    - pattern: $CLIENT.simple_query($SQL)
+    - pattern: $CLIENT.batch_execute($SQL)
+    - pattern: $CLIENT.execute($SQL, $PARAMS)
+    - pattern: $CLIENT.execute_raw($SQL, $PARAMS)
+    - pattern: $CLIENT.copy_in($STMT)
+    - pattern: $CLIENT.copy_out($STMT)
+    - pattern: $CLIENT.prepare($SQL)
+    - pattern: $CLIENT.prepare_cached($SQL)
+    - pattern: $CLIENT.prepare_typed($SQL, $TYPES)
+    - pattern: $CLIENT.prepare_typed_cached($SQL, $TYPES)
+    - pattern: $CLIENT.transaction()
+    - pattern: $CLIENT.build_transaction()
+    - pattern: $CLIENT.q_opt($$$)
+    - pattern: $CLIENT.q_opt_val($$$)
+    - pattern: $CLIENT.q_one($$$)
+    - pattern: $CLIENT.q_val($$$)
+    - pattern: $CLIENT.q_all($$$)
+    - pattern: $CLIENT.q_exec($$$)
+    - pattern: $CLIENT.q_col($$$)
+    - pattern: $CLIENT.q_req($$$)
+    - pattern: $CLIENT.q_req_val($$$)
+    - pattern: $CLIENT.q_exec_req($$$)
+    - pattern: $CLIENT.q_uncached_opt($$$)
+    - pattern: $CLIENT.q_uncached_one($$$)
+    - pattern: $CLIENT.q_uncached_all($$$)
+    - pattern: $CLIENT.q_uncached_exec($$$)
+---
+id: no-handler-raw-sql-deferred
+language: rust
+severity: warning
+message: "Move direct SQL in access_log.rs and CLI lib.rs into the service layer, then drop these ignores from no-handler-raw-sql (Wave 2.2)"
+files:
+  - "crates/omi-server/src/access_log.rs"
+  - "bins/oh-my-images/src/lib.rs"
+rule:
+  any:
+    - pattern: sql!($$$)
+    - pattern: $MOD::sql!($$$)
+    - pattern: $CLIENT.execute($SQL, $PARAMS)
+    - pattern: $CLIENT.query($SQL, $PARAMS)
+    - pattern: $CLIENT.prepare_cached($SQL)
+    - pattern: $CLIENT.q_opt($$$)
+    - pattern: $CLIENT.q_opt_val($$$)
+    - pattern: $CLIENT.q_one($$$)
+    - pattern: $CLIENT.q_val($$$)
+    - pattern: $CLIENT.q_all($$$)
+    - pattern: $CLIENT.q_exec($$$)

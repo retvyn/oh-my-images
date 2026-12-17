@@ -1,0 +1,1114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Self-hosted SIL OFL 1.1 webfonts (Geist v1.10.0 Latin + UI symbols; CJK stays on system stacks). */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2197, U+21B5, U+21E7, U+2212, U+2215, U+221E,
+    U+2303, U+2318, U+2325, U+232B, U+25B2, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2197, U+21B5, U+21E7, U+2212, U+2215, U+221E,
+    U+2303, U+2318, U+2325, U+232B, U+25B2, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Menlo"), local("Courier New");
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
+/* Monochrome Vercel paper-and-terminal dual-mode semantic tokens (light default). */
+:root {
+  color-scheme: light;
+  --omi-radius: 0.375rem;
+  --radius-card: 6px;
+  --radius-button: 6px;
+  --radius-inset-1: max(0px, calc(var(--radius-card) - 4px));
+  --radius-inset-2: max(0px, calc(var(--radius-card) - 8px));
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 180ms;
+  --dur-slow: 220ms;
+
+  /* Strict 4px-multiple primitive spacing ladder (1 step = 0.25rem = 4px). */
+  --space-0: 0px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Explicit per-mode overrides (preserves --omi-primary-* hooks & hairline ring elevation). */
+  --primary: var(--omi-primary-light, var(--omi-primary, #171717));
+  --primary-foreground: var(--omi-primary-foreground-light, var(--omi-primary-foreground, #ffffff));
+  --shadow-overlay:
+    0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.04), 0 10px 24px -4px rgb(0 0 0 / 0.08);
+  --shadow-cta: none;
+  --shadow-gallery: 0 0 0 1px rgb(0 0 0 / 0.08), 0 0 0 2px var(--background);
+  --shadow-subtle: 0 0 0 1px rgb(0 0 0 / 0.08), 0 0 0 2px var(--background);
+  --shadow-subtle-2: 0 0 0 1px var(--border);
+  --vercel-card-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08), 0 0 0 2px var(--background), 0 1px 2px rgb(0 0 0 / 0.03);
+  --vercel-card-inverted-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 0 0 2px var(--background);
+  --gradient-spectrum-gradient: linear-gradient(
+    90deg,
+    rgb(0, 255, 149) 0%,
+    rgb(255, 208, 0) 25%,
+    rgb(255, 23, 68) 50%,
+    rgb(149, 0, 255) 75%,
+    rgb(0, 229, 255) 100%
+  );
+  --gradient-solar-edge: linear-gradient(90deg, rgb(255, 220, 48) 0%, rgb(56, 162, 255) 100%);
+  --hero-floor-gradient: linear-gradient(
+    180deg,
+    rgb(250 250 250) 10%,
+    rgb(235 235 235 / 0.65) 72%,
+    rgb(250 250 250) 100%
+  );
+  --hero-veil-gradient:
+    linear-gradient(
+      180deg,
+      rgb(250 250 250 / 0.64) 0%,
+      rgb(250 250 250 / 0.18) 28%,
+      rgb(250 250 250 / 0.22) 56%,
+      rgb(250 250 250 / 0.86) 84%,
+      rgb(250 250 250) 100%
+    ),
+    radial-gradient(ellipse 80% 60% at 15% 88%, rgb(250 250 250 / 0.72) 0%, transparent 72%);
+  --stage-scrim-gradient: linear-gradient(
+    180deg,
+    rgb(250 250 250 / 0) 62%,
+    rgb(250 250 250 / 0.78) 84%,
+    rgb(250 250 250 / 0.96) 100%
+  );
+  --spotlight-gradient: radial-gradient(
+    circle at center,
+    rgb(23 23 23 / 0.05) 0%,
+    rgb(23 23 23 / 0.015) 38%,
+    transparent 70%
+  );
+  --sheen-gradient: radial-gradient(
+    circle at center,
+    rgb(255 255 255 / 0.34) 0%,
+    rgb(255 255 255 / 0.08) 40%,
+    transparent 72%
+  );
+  --cta-sweep-gradient: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.24) 50%,
+    transparent 80%
+  );
+}
+
+.dark {
+  color-scheme: dark;
+  --primary: var(--omi-primary-dark, var(--omi-primary, #ededed));
+  --primary-foreground: var(--omi-primary-foreground-dark, var(--omi-primary-foreground, #0a0a0a));
+  --shadow-overlay:
+    0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 12px 32px rgb(0 0 0 / 0.55);
+  --shadow-cta: none;
+  --shadow-gallery: 0 0 0 1px rgb(255 255 255 / 0.09), 0 0 0 2px var(--background);
+  --shadow-subtle: 0 0 0 1px rgb(255 255 255 / 0.09), 0 0 0 2px var(--background);
+  --shadow-subtle-2: 0 0 0 1px var(--border);
+  --vercel-card-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 0 2px var(--background);
+  --vercel-card-inverted-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 0 0 2px var(--background);
+  --hero-floor-gradient: linear-gradient(
+    180deg,
+    rgb(10 10 10) 10%,
+    rgb(31 31 31 / 0.55) 72%,
+    rgb(10 10 10) 100%
+  );
+  --hero-veil-gradient:
+    linear-gradient(
+      180deg,
+      rgb(10 10 10 / 0.62) 0%,
+      rgb(10 10 10 / 0.14) 28%,
+      rgb(10 10 10 / 0.22) 56%,
+      rgb(10 10 10 / 0.86) 84%,
+      rgb(10 10 10) 100%
+    ),
+    radial-gradient(ellipse 85% 65% at 14% 90%, rgb(10 10 10 / 0.76) 0%, transparent 72%);
+  --stage-scrim-gradient: linear-gradient(
+    180deg,
+    rgb(10 10 10 / 0) 58%,
+    rgb(10 10 10 / 0.72) 82%,
+    rgb(10 10 10 / 0.95) 100%
+  );
+  --spotlight-gradient: radial-gradient(
+    circle at center,
+    rgb(255 255 255 / 0.07) 0%,
+    rgb(255 255 255 / 0.02) 38%,
+    transparent 70%
+  );
+  --sheen-gradient: radial-gradient(
+    circle at center,
+    rgb(255 255 255 / 0.14) 0%,
+    rgb(255 255 255 / 0.03) 42%,
+    transparent 72%
+  );
+  --cta-sweep-gradient: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgb(10 10 10 / 0.12) 50%,
+    transparent 80%
+  );
+}
+
+/* Re-declare on .dark so nested .dark subtrees (e.g. PhotoViewer/ImageEditor) re-evaluate light-dark(). */
+:root,
+.dark {
+  --background: light-dark(#fafafa, #0a0a0a);
+  --card: light-dark(#ffffff, #111111);
+  --popover: light-dark(#ffffff, #111111);
+  --subtle: light-dark(#f2f2f2, #171717);
+  --muted: light-dark(#f2f2f2, #171717);
+  --secondary-surface: light-dark(#ebebeb, #1f1f1f);
+  --badge-surface: light-dark(#ebebeb, #1f1f1f);
+  --border: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.09));
+  --border-strong: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.18));
+  --input: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.14));
+  --input-bg: light-dark(#ffffff, #111111);
+  --input-border: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.14));
+
+  --foreground: light-dark(#171717, #ededed);
+  --secondary-foreground: light-dark(#4d4d4d, #a1a1a1);
+  --muted-foreground: light-dark(#666666, #8f8f8f);
+  --disabled-foreground: light-dark(#a8a8a8, #666666);
+
+  --control-active: light-dark(#171717, #ededed);
+  --control-active-foreground: light-dark(#ffffff, #0a0a0a);
+  --ring: var(--omi-ring, light-dark(#171717, #ededed));
+
+  --footer-bg: light-dark(#fafafa, #0a0a0a);
+  --footer-fg: light-dark(#666666, #8f8f8f);
+  --glass-nav-bg: light-dark(rgb(250 250 250 / 0.84), rgb(10 10 10 / 0.84));
+
+  --terminal-green: light-dark(#297a3a, #46a758);
+  --color-terminal-green: light-dark(#297a3a, #46a758);
+
+  --success: light-dark(#297a3a, #46a758);
+  --success-foreground: light-dark(#ffffff, #0a0a0a);
+  --destructive: light-dark(#c93434, #eb5757);
+  --destructive-foreground: light-dark(#ffffff, #0a0a0a);
+  --info: light-dark(#007382, #02b8cc);
+  --warning: light-dark(#925400, #e5a93c);
+  --iris: light-dark(#4f46e5, #818cf8);
+  --lavender: light-dark(#6d28d9, #a78bfa);
+
+  --overlay: light-dark(rgb(23 23 23 / 0.4), rgb(0 0 0 / 0.72));
+  --shadow-key: 0 0 0 1px var(--border) inset;
+  --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-background: var(--background);
+  --color-subtle: var(--subtle);
+  --color-muted: var(--muted);
+  --color-secondary-surface: var(--secondary-surface);
+  --color-badge-surface: var(--badge-surface);
+  --color-foreground: var(--foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-control-active: var(--control-active);
+  --color-control-active-foreground: var(--control-active-foreground);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-fg: var(--footer-fg);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-terminal-green: var(--terminal-green);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-iris: var(--iris);
+  --color-lavender: var(--lavender);
+  --color-overlay: var(--overlay);
+  --color-surface: var(--muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-secondary: var(--muted);
+  --color-accent: var(--omi-accent, var(--muted));
+  --color-accent-foreground: var(--omi-accent-foreground, var(--foreground));
+  --color-ring: var(--ring);
+
+  --text-*: initial;
+  --text-eyebrow: 0.75rem;
+  --text-xs: 0.75rem;
+  --text-caption: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-body-sm: 0.9375rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.25rem;
+  --text-xl: 1.25rem;
+  --text-subheading: 1.5rem;
+  --text-heading-sm: 1.5rem;
+  --text-heading: clamp(2rem, 3.6vw, 3rem);
+  --text-heading-lg: clamp(2.75rem, 5.2vw, 4.5rem);
+  --text-display: 4.5rem;
+  --text-display-xl: clamp(2.5rem, 6.2vw, 5.25rem);
+  --text-monolith: clamp(3.25rem, 10vw, 8.75rem);
+
+  /* DESIGN.md weights (400-450 display, 500 medium; capped at 590, no 700+ bold). */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-w450: 450;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 590;
+  --font-weight-bold: 590;
+
+  /* Sharp Vercel radii from --omi-radius: 0.375rem -> 2px / 6px / 9999px. */
+  --radius-*: initial;
+  --radius: var(--omi-radius);
+  --radius-2xs: calc(var(--omi-radius) / 3);
+  --radius-xs: calc(var(--omi-radius) / 3);
+  --radius-sm: calc(var(--omi-radius) / 3);
+  --radius-md: var(--omi-radius);
+  --radius-lg: var(--omi-radius);
+  --radius-xl: var(--omi-radius);
+  --radius-card: 6px;
+  --radius-button: 6px;
+  --radius-inset-1: var(--radius-inset-1);
+  --radius-inset-2: var(--radius-inset-2);
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-key: var(--shadow-key);
+  --shadow-focus: var(--shadow-focus);
+  --shadow-cta: var(--shadow-cta);
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-subtle-2: var(--shadow-subtle-2);
+  --shadow-gallery: var(--shadow-gallery);
+
+  /* Strict 4px-multiple spacing + Gestalt semantic tokens (inner_gap < inner_pad < outer_gap < section). */
+  --spacing-*: initial;
+  --spacing: 0.25rem;
+  --spacing-0: 0px;
+  --spacing-inline-tight: var(--space-1);
+  --spacing-inline: var(--space-2);
+  --spacing-inline-loose: var(--space-3);
+  --spacing-control-y: var(--space-2);
+  --spacing-control-x: var(--space-3);
+  --spacing-control-x-lg: var(--space-4);
+  --spacing-track: var(--space-1);
+  --spacing-popover: var(--space-1);
+  --spacing-stack-tight: var(--space-2);
+  --spacing-stack-sm: var(--space-3);
+  --spacing-stack: var(--space-4);
+  --spacing-stack-group: var(--space-6);
+  --spacing-stack-loose: var(--space-8);
+  --spacing-cell: var(--space-3);
+  --spacing-card-sm: var(--space-4);
+  --spacing-card: var(--space-6);
+  --spacing-card-lg: var(--space-8);
+  --spacing-gutter-sm: var(--space-4);
+  --spacing-gutter: var(--space-6);
+  --spacing-gutter-lg: var(--space-8);
+  --spacing-page-x: var(--space-4);
+  --spacing-page-x-md: var(--space-6);
+  --spacing-page-x-lg: var(--space-8);
+  --spacing-page-y: var(--space-8);
+  --spacing-header: var(--space-16);
+  --spacing-dialog-edge: var(--space-4);
+  --spacing-band-sm: var(--space-12);
+  --spacing-band: var(--space-16);
+  --spacing-rail: var(--space-20);
+  --spacing-section: var(--space-24);
+  --spacing-section-lg: var(--space-32);
+
+  --font-sans:
+    "Geist", "Geist Fallback", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC",
+    "Noto Sans CJK SC", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  --animate-omi-fade-in: omi-fade-in 150ms var(--ease-out-expo);
+  --animate-omi-zoom-in: omi-zoom-in 160ms var(--ease-out-expo);
+  --animate-omi-slide-right: omi-slide-in-right 200ms var(--ease-out-expo);
+  --animate-omi-slide-left: omi-slide-in-left 200ms var(--ease-out-expo);
+  --animate-omi-enter: omi-enter 320ms var(--ease-out-expo) both;
+  --animate-omi-reveal: omi-reveal-up 820ms var(--ease-out-quint) both;
+  --animate-omi-scroll-line: omi-scroll-line 2.2s var(--ease-out-expo) infinite;
+  --animate-vercel-scan: vercel-scan 2.8s ease-in-out infinite;
+  --animate-vercel-pulse-x: vercel-pulse-x 2.2s ease-in-out infinite;
+}
+
+@utility vercel-card {
+  background-clip: padding-box;
+  background-color: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--vercel-card-shadow);
+}
+@utility vercel-card-inverted {
+  --inv-fg: #fafafa;
+  --inv-muted: #a1a1a1;
+  --inv-border: #2e2e2e;
+  --inv-surface: #222222;
+  --inv-green: #46a758;
+  background-color: #171717;
+  color: #fafafa;
+  border-radius: var(--radius-card);
+  box-shadow: var(--vercel-card-inverted-shadow);
+  &:where(.dark, .dark *) {
+    --inv-fg: #0a0a0a;
+    --inv-muted: #525252;
+    --inv-border: #d4d4d4;
+    --inv-surface: #e2e2e2;
+    --inv-green: #297a3a;
+    background-color: #ededed;
+    color: #0a0a0a;
+  }
+}
+@utility vercel-solar-line {
+  height: 1px;
+  background-image: var(--gradient-solar-edge);
+}
+@utility vercel-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-button);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: none;
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+  transition-property: opacity, transform;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-snappy);
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &:hover:where(:not(:disabled, [aria-disabled="true"])) {
+    opacity: 0.9;
+  }
+  &:active:where(:not(:disabled, [aria-disabled="true"])) {
+    opacity: 0.96;
+    transform: scale(0.98);
+  }
+}
+@utility vercel-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-button);
+  background-color: transparent;
+  color: var(--secondary-foreground);
+  box-shadow: 0 0 0 1px var(--border);
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+  transition-property: background-color, color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-snappy);
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &:hover:where(:not(:disabled, [aria-disabled="true"])) {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+  &:active:where(:not(:disabled, [aria-disabled="true"])) {
+    transform: scale(0.98);
+  }
+}
+@utility key-card {
+  box-shadow: var(--shadow-key);
+}
+@utility glass-nav {
+  background-color: var(--glass-nav-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+@utility glass-nav-home {
+  &[data-scrolled="false"] {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+}
+@utility hero-atmosphere {
+  isolation: isolate;
+  position: relative;
+}
+@utility hero-gradient-floor {
+  background-image: var(--hero-floor-gradient);
+}
+@utility hero-veil {
+  background-image: var(--hero-veil-gradient);
+}
+@utility stage-scrim {
+  background-image: var(--stage-scrim-gradient);
+}
+@utility optical-spotlight {
+  background-image: var(--spotlight-gradient);
+  will-change: transform;
+}
+@utility optical-sheen {
+  background-image: var(--sheen-gradient);
+  will-change: transform, opacity;
+}
+@utility btn-luminous {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--cta-sweep-gradient);
+    transform: translate3d(-120%, 0, 0);
+    transition: transform 680ms var(--ease-out-quint);
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+@utility status-tint {
+  background-color: var(--badge-surface);
+  border-color: color-mix(in srgb, currentColor 28%, var(--border));
+}
+
+@utility type-vercel-display {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: clamp(3rem, 6.2vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-feature-settings:
+    "calt" 0,
+    "rlig" 1,
+    "ss11" 1;
+}
+@utility type-vercel-heading {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-box: trim-both cap alphabetic;
+  font-feature-settings:
+    "calt" 0,
+    "rlig" 1,
+    "ss11" 1;
+}
+@utility type-vercel-heading-sm {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  text-box: trim-both cap alphabetic;
+}
+@utility type-vercel-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  letter-spacing: 0.071em;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+@utility type-vercel-code {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+@utility type-monolith {
+  font-family: var(--font-sans);
+  font-weight: 420;
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+  font-variation-settings: "opsz" 32;
+}
+@utility type-display-xl {
+  font-family: var(--font-sans);
+  font-weight: 440;
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+  font-variation-settings: "opsz" 32;
+}
+@utility type-hero {
+  font-family: var(--font-sans);
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+@utility type-section {
+  font-family: var(--font-sans);
+  font-weight: 510;
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+}
+@utility type-heading {
+  font-family: var(--font-sans);
+  font-weight: 510;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+:lang(zh) .type-vercel-display {
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+:lang(zh) .type-vercel-heading {
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+:lang(zh) .type-monolith {
+  font-weight: 450;
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+}
+:lang(zh) :is(.type-hero, .type-section, .type-display-xl) {
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+}
+
+/* Rule 3: MorphIcon stacked grid cell with simultaneous opacity + scale + blur(3px) crossfade. */
+.morph-icon-slot {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.morph-icon-layer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 180ms var(--ease-snappy),
+    transform 180ms var(--ease-snappy),
+    filter 180ms var(--ease-snappy),
+    visibility 0s linear 180ms;
+}
+.morph-icon-layer[data-active="false"] {
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(3px);
+  visibility: hidden;
+  pointer-events: none;
+}
+.morph-icon-layer[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Rule 2c: Gap-bridging ::before hit areas on :not(:first-child) across interactive gap lists. */
+@layer components {
+  .vercel-elevated {
+    background-clip: padding-box;
+    background-color: var(--popover);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-overlay);
+  }
+  .shadow-overlay {
+    background-clip: padding-box;
+  }
+  .pressable {
+    transition-property: transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-snappy);
+  }
+  .pressable:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.98);
+  }
+  .stagger-item {
+    animation: omi-stagger-in 200ms var(--ease-snappy) both;
+    animation-delay: min((sibling-index() - 1) * 40ms, 280ms);
+  }
+  .hit-target {
+    position: relative;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  @media (pointer: coarse) {
+    .hit-target::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 44px;
+      min-height: 44px;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .text-box-trim {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .gap-bridge-row,
+  .gap-bridge-x,
+  .gap-bridge-col,
+  .gap-bridge-y,
+  .gap-bridge-items,
+  .gap-bridge-col-sm-row {
+    --gap-bridge: var(--space-2);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-0) {
+    --gap-bridge: var(--space-0);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-1, .gap-inline-tight) {
+    --gap-bridge: var(--space-1);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-2, .gap-inline, .gap-stack-tight) {
+    --gap-bridge: var(--space-2);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-3, .gap-inline-loose, .gap-stack-sm) {
+    --gap-bridge: var(--space-3);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-4, .gap-stack, .gap-gutter-sm) {
+    --gap-bridge: var(--space-4);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-5) {
+    --gap-bridge: 1.25rem;
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-6, .gap-stack-group, .gap-gutter) {
+    --gap-bridge: var(--space-6);
+  }
+  :where(
+    .gap-bridge-row,
+    .gap-bridge-x,
+    .gap-bridge-col,
+    .gap-bridge-y,
+    .gap-bridge-items,
+    .gap-bridge-col-sm-row
+  ):is(.gap-8, .gap-stack-loose, .gap-gutter-lg) {
+    --gap-bridge: var(--space-8);
+  }
+  @media (min-width: 64rem) {
+    :where(
+      .gap-bridge-row,
+      .gap-bridge-x,
+      .gap-bridge-col,
+      .gap-bridge-y,
+      .gap-bridge-items,
+      .gap-bridge-col-sm-row
+    ):is(.lg\:gap-6, .lg\:gap-stack-group, .lg\:gap-gutter) {
+      --gap-bridge: var(--space-6);
+    }
+  }
+  :is(.gap-bridge-row, .gap-bridge-x) > :not([popover], dialog) {
+    position: relative;
+  }
+  :is(.gap-bridge-row, .gap-bridge-x)
+    > :not(:first-child, .ml-auto, :disabled, [aria-disabled="true"], [popover], dialog)::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 100%;
+    width: var(--gap-bridge);
+    pointer-events: auto;
+  }
+  :is(.gap-bridge-col, .gap-bridge-y) > :not([popover], dialog) {
+    position: relative;
+  }
+  :is(.gap-bridge-col, .gap-bridge-y)
+    > :not(:first-child, .mt-auto, :disabled, [aria-disabled="true"], [popover], dialog)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--gap-bridge);
+    pointer-events: auto;
+  }
+  .gap-bridge-items > :where(a, button, label) {
+    position: relative;
+  }
+  .gap-bridge-items
+    > :where(a, button, label):not(
+      :first-of-type,
+      .ml-auto,
+      :disabled,
+      [aria-disabled="true"]
+    )::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 100%;
+    width: var(--gap-bridge);
+    pointer-events: auto;
+  }
+  .gap-bridge-col-sm-row > :not([popover], dialog) {
+    position: relative;
+  }
+  .gap-bridge-col-sm-row
+    > :not(:first-child, :disabled, [aria-disabled="true"], [popover], dialog)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--gap-bridge);
+    pointer-events: auto;
+  }
+  .gap-bridge-col-sm-row.flex-col-reverse
+    > :not(:first-child, :disabled, [aria-disabled="true"], [popover], dialog)::before {
+    top: 100%;
+    bottom: auto;
+  }
+  @media (min-width: 40rem) {
+    .gap-bridge-col-sm-row
+      > :not(:first-child, .ml-auto, :disabled, [aria-disabled="true"], [popover], dialog)::before,
+    .gap-bridge-col-sm-row.flex-col-reverse
+      > :not(:first-child, .ml-auto, :disabled, [aria-disabled="true"], [popover], dialog)::before {
+      inset-block: 0;
+      inset-inline: auto;
+      right: 100%;
+      width: var(--gap-bridge);
+      height: auto;
+    }
+    :is(.gap-bridge-col-sm-row, .gap-bridge-col-sm-row.flex-col-reverse)
+      > :not(:first-child).ml-auto::before {
+      content: none;
+    }
+  }
+}
+
+@utility gap-bridge-* {
+  --gap-bridge: --value(--spacing-*);
+  --gap-bridge: --spacing(--value(integer));
+}
+
+@layer utilities {
+  /* overflow: hidden (from .truncate / .overflow-hidden) clips trimmed ascenders & descenders at the padding box. */
+  :is(
+    .text-box-trim,
+    .type-vercel-heading,
+    .type-vercel-heading-sm,
+    .type-vercel-mono,
+    .vercel-btn-primary,
+    .vercel-btn-ghost
+  ):is(.truncate, .overflow-hidden, .overflow-y-hidden) {
+    text-box: normal;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 25%, transparent) transparent;
+  }
+  html {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    font-feature-settings:
+      "calt" 0,
+      "rlig" 1,
+      "ss11" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-feature-settings:
+      "calt" 0,
+      "rlig" 1,
+      "ss11" 1;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+[popover]:not(:popover-open) {
+  display: none;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 25%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+}
+
+@keyframes omi-stagger-in {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes omi-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes omi-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes omi-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes omi-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes omi-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes omi-reveal-up {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes omi-scroll-line {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes vercel-scan {
+  0%,
+  100% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(var(--vercel-scan-distance, 100%));
+  }
+}
+@keyframes vercel-pulse-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root,
+  html:root *,
+  html:root *::before,
+  html:root *::after {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    scroll-behavior: auto;
+  }
+  .stagger-item {
+    animation: none;
+    animation-delay: 0s;
+    transform: none;
+  }
+  .vercel-btn-primary:active:not(:disabled):not([aria-disabled="true"]),
+  .vercel-btn-ghost:active:not(:disabled):not([aria-disabled="true"]),
+  .pressable:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
+  .animate-omi-fade-in,
+  .animate-omi-zoom-in,
+  .animate-omi-slide-right,
+  .animate-omi-slide-left,
+  .animate-omi-enter,
+  .animate-omi-reveal,
+  .animate-omi-scroll-line,
+  .animate-vercel-pulse-x {
+    animation: none;
+  }
+  .animate-vercel-scan {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .morph-icon-layer[data-active] {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+  }
+  .morph-icon-layer[data-active="false"] {
+    filter: none;
+    transform: none;
+  }
+}

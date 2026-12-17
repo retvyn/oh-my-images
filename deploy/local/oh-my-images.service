@@ -1,0 +1,24 @@
+[Unit]
+Description=Oh-My-Images Cloud-Native Image Hosting & Album SaaS
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=omi
+Group=omi
+WorkingDirectory=/opt/oh-my-images
+Environment=OMI_ENV_FILE=/opt/oh-my-images/data/.env
+EnvironmentFile=-/opt/oh-my-images/.env
+EnvironmentFile=-/opt/oh-my-images/data/.env
+ExecStart=/opt/oh-my-images/bin/oh-my-images serve --addr :8080 --data-dir /opt/oh-my-images/data --env-file /opt/oh-my-images/data/.env
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/oh-my-images/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+id: no-raw-tailwind-tokens-ts
+valid:
+  - |
+    export const cls = 'bg-card text-foreground border-border ring-ring outline-ring fill-foreground stroke-border decoration-primary px-4 py-2 shadow-overlay';
+  - |
+    export const semanticVar = 'bg-[var(--omi-primary)] text-whitespace font-medium font-semibold rounded-xl rounded-card';
+  - |
+    export const spacingOk = 'border-px h-px w-px gap-px -mr-px -mb-px pt-[0.06em] -mb-[0.18em] p-[8px] max-w-[1360px] gap-inline p-card inset-cell';
+invalid:
+  - |
+    export const badPalette = 'bg-slate-900 text-zinc-100';
+  - |
+    export const badBlackWhite = 'bg-black/80 text-white';
+  - |
+    export const badHex = 'bg-[#ffffff]';
+  - |
+    export const badOklch = 'ring-[oklch(0.6_0.2_240)]';
+  - |
+    export const badOutlineDeco = 'outline-[#111] decoration-[hsl(0_0%_0%)]';
+  - |
+    export const badFillStroke = 'fill-[oklab(0.5_0.1_-0.1)] stroke-[rgba(0,0,0,0.5)]';
+  - |
+    export const badText = 'text-[10px]';
+  - |
+    export const badText8 = 'text-[8px]';
+  - |
+    export const badShadow = 'shadow-card';
+  - |
+    export const badHalfStep = '-mt-1.5 px-2.5';
+  - |
+    export const badBold = 'font-bold text-foreground';
+  - |
+    export const badExtraBold = 'sm:font-extrabold';
+  - |
+    export const badBlack = 'font-black';
+  - |
+    export const badRadius2xl = 'rounded-2xl bg-card';
+  - |
+    export const badRadius3xl = 'rounded-3xl bg-card';
+  - |
+    export const badLegacyExhibition = 'type-exhibition text-foreground';
+  - |
+    export const badLegacyAperture = 'aperture-frame aperture-mark';
+  - |
+    export const badLegacyAccent = 'text-accent-mark bg-accent-tint';
+  - |
+    export const badLegacyMisc = 'font-display inset-well sheet-rule animate-omi-aperture-in';
+  - |
+    export const badFrac = 'gap-1.25';
+  - |
+    export const badOffGridPx = 'p-[6px]';
+  - |
+    export const badOffGridNeg = '-mt-[14px]';
+  - |
+    export const badOffGridDec = 'py-[4.5px]';
+  - |
+    export const badGhostMark = 'type-ghost-mark marquee-track';

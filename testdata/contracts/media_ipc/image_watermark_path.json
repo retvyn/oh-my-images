@@ -1,0 +1,16 @@
+{
+  "height": 600,
+  "fit": "contain",
+  "format": "jpeg",
+  "quality": 88,
+  "strip_exif": false,
+  "compute_hashes": true,
+  "thumbnail_max_dim": 300,
+  "watermark": {
+    "kind": "image",
+    "image_path": "/tmp/omi-watermark.png",
+    "position": "center",
+    "opacity": 0.75,
+    "angle": 0
+  }
+}

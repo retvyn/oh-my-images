@@ -1,0 +1,1913 @@
+{
+  "ai": [
+    {
+      "provider": "openai_compat",
+      "category": "ai",
+      "name": "OpenAI-Compatible Vision \u0026 Enhance",
+      "description": "Auto-tagging, alt descriptions, and image-to-image enhancement via any OpenAI-compatible API",
+      "fields": [
+        {
+          "name": "provider_group",
+          "label": "Provider Group",
+          "type": "select",
+          "required": true,
+          "default": "global",
+          "options": [
+            {
+              "label": "Global",
+              "value": "global"
+            },
+            {
+              "label": "China",
+              "value": "china"
+            },
+            {
+              "label": "Other / Custom",
+              "value": "other"
+            }
+          ]
+        },
+        {
+          "name": "api_url",
+          "label": "API Base URL (with /v1)",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://api.openai.com/v1"
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "vision_model",
+          "label": "Vision Model ID",
+          "type": "text",
+          "required": true,
+          "placeholder": "gpt-4o"
+        },
+        {
+          "name": "enhance_model",
+          "label": "Image Enhance Model ID",
+          "type": "text",
+          "required": false,
+          "placeholder": "gpt-image-1"
+        },
+        {
+          "name": "prompt_templates",
+          "label": "Prompt Templates (JSON)",
+          "type": "json",
+          "required": false,
+          "default": "{\"tags\":\"Return comma-separated tags\",\"description\":\"Describe this image concisely\"}"
+        }
+      ]
+    },
+    {
+      "provider": "volcengine",
+      "category": "ai",
+      "name": "Volcengine Ark / Visual Enhance",
+      "description": "Volcengine Ark vision \u0026 image-to-image enhancement keeping original aspect ratio",
+      "fields": [
+        {
+          "name": "api_url",
+          "label": "Endpoint URL",
+          "type": "text",
+          "required": true,
+          "default": "https://ark.cn-beijing.volces.com/api/v3"
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "vision_model",
+          "label": "Vision Endpoint ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "enhance_model",
+          "label": "Enhance Endpoint ID",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "category": "ai",
+      "name": "Google Gemini (Nano Banana)",
+      "description": "Native Gemini generateContent API for vision auto-tagging, alt descriptions, and Nano Banana image enhancement",
+      "fields": [
+        {
+          "name": "api_url",
+          "label": "API Base URL",
+          "type": "text",
+          "required": false,
+          "default": "https://generativelanguage.googleapis.com/v1beta",
+          "placeholder": "https://generativelanguage.googleapis.com/v1beta"
+        },
+        {
+          "name": "api_key",
+          "label": "Gemini API Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "vision_model",
+          "label": "Vision Model ID",
+          "type": "text",
+          "required": false,
+          "default": "gemini-2.5-flash",
+          "placeholder": "gemini-2.5-flash"
+        },
+        {
+          "name": "enhance_model",
+          "label": "Enhance Model ID (Nano Banana)",
+          "type": "text",
+          "required": false,
+          "default": "gemini-2.5-flash-image",
+          "placeholder": "gemini-2.5-flash-image"
+        },
+        {
+          "name": "aspect_ratio",
+          "label": "Output Aspect Ratio",
+          "type": "select",
+          "required": false,
+          "default": "",
+          "options": [
+            {
+              "label": "Default / Auto",
+              "value": ""
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            },
+            {
+              "label": "3:2",
+              "value": "3:2"
+            },
+            {
+              "label": "2:3",
+              "value": "2:3"
+            }
+          ]
+        },
+        {
+          "name": "prompt_templates",
+          "label": "Prompt Templates (JSON)",
+          "type": "json",
+          "required": false,
+          "default": "{\"tags\":\"Return comma-separated tags\",\"description\":\"Describe this image concisely\"}"
+        }
+      ]
+    }
+  ],
+  "handle": [
+    {
+      "provider": "omi_rust",
+      "category": "handle",
+      "name": "Rust SIMD Media Engine",
+      "description": "Upload-time transcoding, resizing, EXIF stripping, thumbnailing, and watermarking via omi-media-engine",
+      "fields": [
+        {
+          "name": "max_width",
+          "label": "Max Width (px)",
+          "type": "number",
+          "required": false,
+          "default": 0,
+          "description": "0 preserves original width"
+        },
+        {
+          "name": "max_height",
+          "label": "Max Height (px)",
+          "type": "number",
+          "required": false,
+          "default": 0,
+          "description": "0 preserves original height"
+        },
+        {
+          "name": "fit",
+          "label": "Resize Fit Mode",
+          "type": "select",
+          "required": false,
+          "default": "scale-down",
+          "options": [
+            {
+              "label": "Scale Down Only",
+              "value": "scale-down"
+            },
+            {
+              "label": "Contain",
+              "value": "contain"
+            },
+            {
+              "label": "Cover (Crop)",
+              "value": "cover"
+            },
+            {
+              "label": "Fill (Stretch)",
+              "value": "fill"
+            }
+          ]
+        },
+        {
+          "name": "target_format",
+          "label": "Target Format",
+          "type": "select",
+          "required": false,
+          "default": "",
+          "options": [
+            {
+              "label": "Keep Original Format",
+              "value": ""
+            },
+            {
+              "label": "WebP",
+              "value": "webp"
+            },
+            {
+              "label": "AVIF",
+              "value": "avif"
+            },
+            {
+              "label": "JPEG",
+              "value": "jpeg"
+            },
+            {
+              "label": "PNG",
+              "value": "png"
+            }
+          ]
+        },
+        {
+          "name": "quality",
+          "label": "Encoding Quality (1-100)",
+          "type": "number",
+          "required": false,
+          "default": 75
+        },
+        {
+          "name": "strip_exif",
+          "label": "Strip Privacy EXIF Metadata",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "watermark_type",
+          "label": "Watermark Type",
+          "type": "select",
+          "required": false,
+          "default": "none",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "none"
+            },
+            {
+              "label": "Text Watermark",
+              "value": "text"
+            },
+            {
+              "label": "Image Watermark",
+              "value": "image"
+            }
+          ]
+        },
+        {
+          "name": "watermark_text",
+          "label": "Watermark Text",
+          "type": "text",
+          "required": false,
+          "placeholder": "© Oh-My-Images"
+        },
+        {
+          "name": "watermark_image_base64",
+          "label": "Watermark Image (Base64 PNG)",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "watermark_position",
+          "label": "Watermark Position",
+          "type": "select",
+          "required": false,
+          "default": "bottom-right",
+          "options": [
+            {
+              "label": "Top Left",
+              "value": "top-left"
+            },
+            {
+              "label": "Top Center",
+              "value": "top-center"
+            },
+            {
+              "label": "Top Right",
+              "value": "top-right"
+            },
+            {
+              "label": "Center Left",
+              "value": "center-left"
+            },
+            {
+              "label": "Center",
+              "value": "center"
+            },
+            {
+              "label": "Center Right",
+              "value": "center-right"
+            },
+            {
+              "label": "Bottom Left",
+              "value": "bottom-left"
+            },
+            {
+              "label": "Bottom Center",
+              "value": "bottom-center"
+            },
+            {
+              "label": "Bottom Right",
+              "value": "bottom-right"
+            },
+            {
+              "label": "Full-Image Tile",
+              "value": "tile"
+            }
+          ]
+        },
+        {
+          "name": "watermark_opacity",
+          "label": "Watermark Opacity (0.0-1.0)",
+          "type": "number",
+          "required": false,
+          "default": 0.5
+        },
+        {
+          "name": "watermark_angle",
+          "label": "Watermark Rotation Angle (deg)",
+          "type": "number",
+          "required": false,
+          "default": -30
+        },
+        {
+          "name": "watermark_font_size",
+          "label": "Watermark Font Size (px)",
+          "type": "number",
+          "required": false,
+          "default": 24
+        }
+      ]
+    }
+  ],
+  "mail": [
+    {
+      "provider": "smtp",
+      "category": "mail",
+      "name": "SMTP",
+      "description": "Standard SMTP / SMTPS / STARTTLS mail server",
+      "fields": [
+        {
+          "name": "host",
+          "label": "SMTP Host",
+          "type": "text",
+          "required": true,
+          "placeholder": "smtp.example.com"
+        },
+        {
+          "name": "port",
+          "label": "Port",
+          "type": "number",
+          "required": true,
+          "default": 587
+        },
+        {
+          "name": "username",
+          "label": "Username",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "encryption",
+          "label": "Encryption",
+          "type": "select",
+          "required": true,
+          "default": "starttls",
+          "options": [
+            {
+              "label": "STARTTLS",
+              "value": "starttls"
+            },
+            {
+              "label": "Implicit TLS (SSL)",
+              "value": "tls"
+            },
+            {
+              "label": "None",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "from_name",
+          "label": "From Name",
+          "type": "text",
+          "required": true,
+          "default": "Oh-My-Images"
+        },
+        {
+          "name": "from_address",
+          "label": "From Email Address",
+          "type": "text",
+          "required": true,
+          "placeholder": "no-reply@example.com"
+        }
+      ]
+    },
+    {
+      "provider": "mailgun",
+      "category": "mail",
+      "name": "Mailgun",
+      "description": "Mailgun transactional email HTTP API",
+      "fields": [
+        {
+          "name": "domain",
+          "label": "Sending Domain",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "region",
+          "label": "Region",
+          "type": "select",
+          "required": true,
+          "default": "us",
+          "options": [
+            {
+              "label": "US (api.mailgun.net)",
+              "value": "us"
+            },
+            {
+              "label": "EU (api.eu.mailgun.net)",
+              "value": "eu"
+            }
+          ]
+        },
+        {
+          "name": "from_name",
+          "label": "From Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "from_address",
+          "label": "From Email Address",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "postmark",
+      "category": "mail",
+      "name": "Postmark",
+      "description": "Postmark transactional email API",
+      "fields": [
+        {
+          "name": "server_token",
+          "label": "Server API Token",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "from_name",
+          "label": "From Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "from_address",
+          "label": "From Email Address",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "ses",
+      "category": "mail",
+      "name": "Amazon SES",
+      "description": "AWS Simple Email Service v2 API",
+      "fields": [
+        {
+          "name": "region",
+          "label": "AWS Region",
+          "type": "text",
+          "required": true,
+          "default": "us-east-1"
+        },
+        {
+          "name": "access_key",
+          "label": "Access Key ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret_key",
+          "label": "Secret Access Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "from_name",
+          "label": "From Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "from_address",
+          "label": "From Email Address",
+          "type": "text",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "oauth": [
+    {
+      "provider": "oidc",
+      "category": "oauth",
+      "name": "Generic OAuth2 / OIDC",
+      "description": "Universal OAuth2 \u0026 OpenID Connect with Discovery, PKCE S256, and nested userinfo field mapping",
+      "fields": [
+        {
+          "name": "discovery_url",
+          "label": "OIDC Discovery URL",
+          "type": "text",
+          "required": false,
+          "placeholder": "https://idp.example.com/.well-known/openid-configuration"
+        },
+        {
+          "name": "auth_url",
+          "label": "Authorization URL",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "token_url",
+          "label": "Token URL",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "userinfo_url",
+          "label": "UserInfo URL",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "client_id",
+          "label": "Client ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "client_secret",
+          "label": "Client Secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "auth_method",
+          "label": "Token Auth Method",
+          "type": "select",
+          "required": true,
+          "default": "post",
+          "options": [
+            {
+              "label": "client_secret_post",
+              "value": "post"
+            },
+            {
+              "label": "client_secret_basic",
+              "value": "basic"
+            }
+          ]
+        },
+        {
+          "name": "pkce",
+          "label": "Enable PKCE (S256)",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "scopes",
+          "label": "Scopes",
+          "type": "tags",
+          "required": true,
+          "default": [
+            "openid",
+            "profile",
+            "email"
+          ]
+        },
+        {
+          "name": "field_mapping",
+          "label": "UserInfo Field Mapping (JSON)",
+          "type": "json",
+          "required": false,
+          "default": "{\"uid\":\"sub\",\"username\":\"preferred_username\",\"email\":\"email\",\"nickname\":\"name\",\"avatar\":\"picture\"}",
+          "description": "Supports dotted paths like data.user.id"
+        },
+        {
+          "name": "icon_url",
+          "label": "Provider Icon URL",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "provider": "github",
+      "category": "oauth",
+      "name": "GitHub OAuth",
+      "description": "Sign in with GitHub account",
+      "fields": [
+        {
+          "name": "client_id",
+          "label": "Client ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "client_secret",
+          "label": "Client Secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "scopes",
+          "label": "Scopes",
+          "type": "tags",
+          "required": false,
+          "default": [
+            "read:user",
+            "user:email"
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "qq",
+      "category": "oauth",
+      "name": "QQ Connect",
+      "description": "Sign in with Tencent QQ Connect",
+      "fields": [
+        {
+          "name": "app_id",
+          "label": "App ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "app_key",
+          "label": "App Key",
+          "type": "password",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "rainbow",
+      "category": "oauth",
+      "name": "Rainbow Aggregate Login (彩虹聚合)",
+      "description": "Rainbow aggregate social login bridge",
+      "fields": [
+        {
+          "name": "api_url",
+          "label": "Gateway URL",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://login.example.com"
+        },
+        {
+          "name": "app_id",
+          "label": "App ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "app_key",
+          "label": "App Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "login_type",
+          "label": "Login Type",
+          "type": "select",
+          "required": true,
+          "default": "qq",
+          "options": [
+            {
+              "label": "QQ",
+              "value": "qq"
+            },
+            {
+              "label": "WeChat",
+              "value": "wx"
+            },
+            {
+              "label": "Alipay",
+              "value": "alipay"
+            },
+            {
+              "label": "Weibo",
+              "value": "sina"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "payment": [
+    {
+      "provider": "alipay",
+      "category": "payment",
+      "name": "Alipay (Open Platform)",
+      "description": "Alipay Web/Wap/Face-to-Face payment gateway (RSA2)",
+      "fields": [
+        {
+          "name": "app_id",
+          "label": "App ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "private_key_pem",
+          "label": "Merchant Private Key (PEM)",
+          "type": "pem_file",
+          "required": true
+        },
+        {
+          "name": "alipay_public_key_pem",
+          "label": "Alipay Public Key (PEM)",
+          "type": "pem_file",
+          "required": true
+        },
+        {
+          "name": "sandbox",
+          "label": "Sandbox Mode",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "notify_url",
+          "label": "Webhook Notify URL",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": true,
+          "default": "CNY"
+        }
+      ]
+    },
+    {
+      "provider": "wechat_v3",
+      "category": "payment",
+      "name": "WeChat Pay v3",
+      "description": "WeChat Pay API v3 Native / JSAPI / H5 gateway",
+      "fields": [
+        {
+          "name": "mch_id",
+          "label": "Merchant ID (mchid)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "app_id",
+          "label": "App ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "api_v3_key",
+          "label": "API v3 Key (32 chars)",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "cert_serial_no",
+          "label": "Merchant Cert Serial No",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "private_key_pem",
+          "label": "Merchant Private Key (PEM)",
+          "type": "pem_file",
+          "required": true
+        },
+        {
+          "name": "platform_cert_pem",
+          "label": "WeChat Platform Public Key / Cert (PEM)",
+          "type": "pem_file",
+          "required": true
+        },
+        {
+          "name": "notify_url",
+          "label": "Webhook Notify URL",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": true,
+          "default": "CNY"
+        }
+      ]
+    },
+    {
+      "provider": "unionpay",
+      "category": "payment",
+      "name": "China UnionPay",
+      "description": "UnionPay gateway requiring both middle and sign certificates for webhook verification",
+      "fields": [
+        {
+          "name": "mer_id",
+          "label": "Merchant ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "sign_cert_pem",
+          "label": "Signing Certificate (PEM)",
+          "type": "pem_file",
+          "required": true
+        },
+        {
+          "name": "sign_key_pem",
+          "label": "Signing Private Key (PEM)",
+          "type": "pem_file",
+          "required": true
+        },
+        {
+          "name": "middle_cert_pem",
+          "label": "UnionPay Middle Certificate (PEM)",
+          "type": "pem_file",
+          "required": true,
+          "description": "Mandatory for verifying UnionPay callback certificate chains"
+        },
+        {
+          "name": "root_cert_pem",
+          "label": "UnionPay Root Certificate (PEM)",
+          "type": "pem_file",
+          "required": false
+        },
+        {
+          "name": "sandbox",
+          "label": "Sandbox Mode",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": true,
+          "default": "CNY"
+        }
+      ]
+    },
+    {
+      "provider": "paypal_v2",
+      "category": "payment",
+      "name": "PayPal Checkout v2",
+      "description": "PayPal REST Orders v2 with explicit Capture confirmation",
+      "fields": [
+        {
+          "name": "client_id",
+          "label": "Client ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "client_secret",
+          "label": "Client Secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "webhook_id",
+          "label": "Webhook ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "sandbox",
+          "label": "Sandbox Mode",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": true,
+          "default": "USD"
+        },
+        {
+          "name": "exchange_rate",
+          "label": "Exchange Rate (per 1 Base Currency)",
+          "type": "number",
+          "required": false,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "provider": "stripe",
+      "category": "payment",
+      "name": "Stripe Checkout",
+      "description": "Stripe Checkout Sessions \u0026 signed webhook verification",
+      "fields": [
+        {
+          "name": "secret_key",
+          "label": "Secret Key (sk_...)",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "webhook_secret",
+          "label": "Webhook Signing Secret (whsec_...)",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": true,
+          "default": "USD"
+        },
+        {
+          "name": "exchange_rate",
+          "label": "Exchange Rate",
+          "type": "number",
+          "required": false,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "provider": "epay",
+      "category": "payment",
+      "name": "Epay (易支付)",
+      "description": "Standard Epay aggregator payment gateway",
+      "fields": [
+        {
+          "name": "api_url",
+          "label": "Gateway URL",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://pay.example.com"
+        },
+        {
+          "name": "pid",
+          "label": "Merchant PID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "key",
+          "label": "Merchant Secret Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "pay_type",
+          "label": "Channel Type",
+          "type": "select",
+          "required": true,
+          "default": "alipay",
+          "options": [
+            {
+              "label": "Alipay",
+              "value": "alipay"
+            },
+            {
+              "label": "WeChat Pay",
+              "value": "wxpay"
+            },
+            {
+              "label": "QQ Pay",
+              "value": "qqpay"
+            }
+          ]
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": true,
+          "default": "CNY"
+        }
+      ]
+    }
+  ],
+  "process": [
+    {
+      "provider": "omi_cloud",
+      "category": "process",
+      "name": "Dynamic Cloud Processing",
+      "description": "On-the-fly URL image transformation (?w=\u0026h=\u0026fmt=\u0026q=) with singleflight deduplication and cache quota",
+      "fields": [
+        {
+          "name": "allowed_params",
+          "label": "Allowed Query Params",
+          "type": "tags",
+          "required": true,
+          "default": [
+            "w",
+            "h",
+            "fit",
+            "fmt",
+            "q"
+          ]
+        },
+        {
+          "name": "require_hmac_signature",
+          "label": "Require HMAC URL Signature",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "cache_ttl",
+          "label": "Cache TTL",
+          "type": "duration",
+          "required": true,
+          "default": 86400
+        },
+        {
+          "name": "max_cache_bytes",
+          "label": "Max Cache Disk Quota",
+          "type": "capacity",
+          "required": true,
+          "default": 1073741824
+        }
+      ]
+    }
+  ],
+  "scan": [
+    {
+      "provider": "openai_vision",
+      "category": "scan",
+      "name": "OpenAI-Compatible Vision Moderation",
+      "description": "Uses OpenAI Chat Completions (/chat/completions, Authorization: Bearer, image_url). Works with OpenAI GPT-4o, Qwen-VL, or OpenAI-compatible gateways/proxies (NOT native Anthropic or native Gemini REST endpoints directly)",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "api_url",
+          "label": "API Base URL",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://api.openai.com/v1"
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "model",
+          "label": "Vision Model ID",
+          "type": "text",
+          "required": true,
+          "default": "gpt-4o-mini"
+        },
+        {
+          "name": "prompt",
+          "label": "Moderation System Prompt",
+          "type": "textarea",
+          "required": false
+        }
+      ]
+    },
+    {
+      "provider": "aliyun_v1",
+      "category": "scan",
+      "name": "Aliyun Green v1",
+      "description": "Alibaba Cloud Content Security v1 image moderation",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "access_key_id",
+          "label": "AccessKey ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "access_key_secret",
+          "label": "AccessKey Secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "region",
+          "label": "Region",
+          "type": "text",
+          "required": true,
+          "default": "cn-shanghai"
+        },
+        {
+          "name": "scenes",
+          "label": "Detection Scenes",
+          "type": "tags",
+          "required": true,
+          "default": [
+            "porn",
+            "terrorism"
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "aliyun_v2",
+      "category": "scan",
+      "name": "Aliyun Green v2 (CIP)",
+      "description": "Alibaba Cloud Content Security 2.0 enhanced image moderation",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "access_key_id",
+          "label": "AccessKey ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "access_key_secret",
+          "label": "AccessKey Secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "region",
+          "label": "Region",
+          "type": "text",
+          "required": true,
+          "default": "cn-shanghai"
+        },
+        {
+          "name": "service",
+          "label": "Service Code",
+          "type": "text",
+          "required": true,
+          "default": "baselineCheck"
+        }
+      ]
+    },
+    {
+      "provider": "tencent_ims",
+      "category": "scan",
+      "name": "Tencent Cloud IMS",
+      "description": "Tencent Cloud Image Moderation System",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "secret_id",
+          "label": "SecretId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret_key",
+          "label": "SecretKey",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "region",
+          "label": "Region",
+          "type": "text",
+          "required": true,
+          "default": "ap-guangzhou"
+        },
+        {
+          "name": "biz_type",
+          "label": "BizType",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "provider": "baidu",
+      "category": "scan",
+      "name": "Baidu AI Content Censor",
+      "description": "Baidu Cloud image content censorship API",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret_key",
+          "label": "Secret Key",
+          "type": "password",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "nsfwjs",
+      "category": "scan",
+      "name": "Self-Hosted NSFWJS",
+      "description": "Open-source self-hosted NSFWJS classification service",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "endpoint",
+          "label": "Service Endpoint",
+          "type": "text",
+          "required": true,
+          "placeholder": "http://nsfwjs:3000/classify"
+        },
+        {
+          "name": "suspect_threshold",
+          "label": "Suspect Threshold (0-1)",
+          "type": "number",
+          "required": true,
+          "default": 0.45
+        },
+        {
+          "name": "block_threshold",
+          "label": "Block Threshold (0-1)",
+          "type": "number",
+          "required": true,
+          "default": 0.75
+        }
+      ]
+    },
+    {
+      "provider": "moderate_content",
+      "category": "scan",
+      "name": "ModerateContent",
+      "description": "ModerateContent.com remote image rating API",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "api_key",
+          "label": "API Key",
+          "type": "password",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "steamdata",
+      "category": "scan",
+      "name": "SteamData / Custom Webhook",
+      "description": "External HTTP content moderation adapter",
+      "fields": [
+        {
+          "name": "mode",
+          "label": "Execution Mode",
+          "type": "select",
+          "required": true,
+          "default": "async",
+          "options": [
+            {
+              "label": "Asynchronous (Non-blocking Queue)",
+              "value": "async"
+            },
+            {
+              "label": "Synchronous (Check Before Return)",
+              "value": "sync"
+            }
+          ]
+        },
+        {
+          "name": "suspect_action",
+          "label": "Suspect Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "manual_review",
+          "options": [
+            {
+              "label": "Quarantine for Manual Review",
+              "value": "manual_review"
+            }
+          ]
+        },
+        {
+          "name": "blocked_action",
+          "label": "Blocked Verdict Action",
+          "type": "select",
+          "required": true,
+          "default": "quarantine",
+          "options": [
+            {
+              "label": "Move to Quarantine",
+              "value": "quarantine"
+            },
+            {
+              "label": "Delete Immediately",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "endpoint",
+          "label": "API Endpoint",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "api_key",
+          "label": "API Key / Bearer Token",
+          "type": "password",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "sms": [
+    {
+      "provider": "aliyun_sms",
+      "category": "sms",
+      "name": "Aliyun SMS",
+      "description": "Alibaba Cloud Dysmsapi verification SMS",
+      "fields": [
+        {
+          "name": "access_key_id",
+          "label": "AccessKey ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "access_key_secret",
+          "label": "AccessKey Secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "sign_name",
+          "label": "Signature Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "template_code",
+          "label": "Template Code",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "tencent_sms",
+      "category": "sms",
+      "name": "Tencent Cloud SMS",
+      "description": "Tencent Cloud SMS v3 verification API",
+      "fields": [
+        {
+          "name": "secret_id",
+          "label": "SecretId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret_key",
+          "label": "SecretKey",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "sdk_app_id",
+          "label": "SmsSdkAppId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "sign_name",
+          "label": "Sign Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "template_id",
+          "label": "Template ID",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "qiniu_sms",
+      "category": "sms",
+      "name": "Qiniu SMS",
+      "description": "Qiniu Cloud SMS API",
+      "fields": [
+        {
+          "name": "access_key",
+          "label": "AccessKey",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret_key",
+          "label": "SecretKey",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "template_id",
+          "label": "Template ID",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "volcengine_sms",
+      "category": "sms",
+      "name": "Volcengine SMS",
+      "description": "Volcengine Cloud SMS gateway",
+      "fields": [
+        {
+          "name": "access_key",
+          "label": "AccessKey",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret_key",
+          "label": "SecretKey",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "sms_account",
+          "label": "SMS Account",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "sign",
+          "label": "Signature",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "template_id",
+          "label": "Template ID",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "smsbao",
+      "category": "sms",
+      "name": "SMSBao (短信宝)",
+      "description": "SMSBao HTTP SMS gateway",
+      "fields": [
+        {
+          "name": "username",
+          "label": "Username",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "api_key",
+          "label": "API Key / MD5 Password",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "sign",
+          "label": "Signature Prefix",
+          "type": "text",
+          "required": true,
+          "placeholder": "【OhMyImages】"
+        }
+      ]
+    },
+    {
+      "provider": "http_template",
+      "category": "sms",
+      "name": "Declarative HTTP SMS Template",
+      "description": "Flexible HTTP template supporting {{phone}} and {{code}} placeholders",
+      "fields": [
+        {
+          "name": "method",
+          "label": "HTTP Method",
+          "type": "select",
+          "required": true,
+          "default": "POST",
+          "options": [
+            {
+              "label": "POST",
+              "value": "POST"
+            },
+            {
+              "label": "GET",
+              "value": "GET"
+            }
+          ]
+        },
+        {
+          "name": "url_template",
+          "label": "URL Template",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://sms.example.com/send"
+        },
+        {
+          "name": "headers",
+          "label": "HTTP Headers (JSON)",
+          "type": "json",
+          "required": false,
+          "default": "{\"Content-Type\":\"application/json\"}"
+        },
+        {
+          "name": "body_template",
+          "label": "Body Template",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "{\"phone\":\"{{phone}}\",\"code\":\"{{code}}\"}"
+        }
+      ]
+    }
+  ]
+}

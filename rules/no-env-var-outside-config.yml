@@ -1,0 +1,21 @@
+id: no-env-var-outside-config
+language: rust
+# Flip to error in Wave 2.2 once remaining sites (ssrf.rs, installer.rs, db.rs, system.rs, middleware.rs, bins lib.rs) route through EnvConfig.
+severity: warning
+message: "Read environment variables through omi_core::config::EnvConfig instead of calling std::env::var directly"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "crates/omi-core/src/config.rs"
+  - "**/build.rs"
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  any:
+    - kind: scoped_identifier
+      regex: ^((::)?std::)?env::(var|var_os|vars|vars_os)$
+    - kind: use_declaration
+      regex: \bstd::env::(\*|(var|var_os|vars|vars_os)\b|\{[^;]*\b(var|var_os|vars|vars_os)\b)
