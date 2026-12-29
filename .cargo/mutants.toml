@@ -1,0 +1,17 @@
+# Scoped cargo-mutants configuration targeting high-risk pure security, policy,
+# cryptography, and SSRF logic (`make mutants`, strictly DB-free).
+examine_globs = [
+  "crates/omi-core/src/policy.rs",
+  "crates/omi-core/src/security_kit.rs",
+  "crates/omi-net/src/ssrf.rs",
+  "crates/omi-svc-media/src/token.rs",
+]
+exclude_re = [
+  "impl .*Debug for",
+  "fn fmt\\(",
+  "Evaluator::",
+  "check_rates",
+  "TokenService::(with_auth_service|list|create_scoped|create|delete)",
+]
+timeout_multiplier = 3.0
+minimum_test_timeout = 30

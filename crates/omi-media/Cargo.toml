@@ -1,0 +1,44 @@
+[package]
+name = "omi-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "In-process SIMD media compute, cloud transform cache, and captcha library for Oh-My-Images"
+
+[dependencies]
+ab_glyph.workspace = true
+base64.workspace = true
+bytes.workspace = true
+crc32fast.workspace = true
+fast_image_resize = { workspace = true, features = ["std", "only_u8x4", "rayon"] }
+hex.workspace = true
+image = { workspace = true, features = ["jpeg", "png", "gif", "webp", "bmp", "tiff", "ico"] }
+imageproc = { workspace = true, features = ["text"] }
+img-parts.workspace = true
+jpeg-encoder.workspace = true
+kamadak-exif.workspace = true
+moka = { workspace = true, features = ["sync"] }
+percent-encoding.workspace = true
+qrcodegen.workspace = true
+rand.workspace = true
+ravif = { workspace = true, features = ["threading", "asm"] }
+rayon.workspace = true
+rgb.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+thumbhash.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "fs"] }
+tracing.workspace = true
+webp.workspace = true
+zune-jpeg.workspace = true
+zune-png.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tokio = { workspace = true, features = ["macros"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,23 @@
+id: no-sql-format-interpolation
+valid:
+  - |
+    async fn ok(pool: &Pool, id: i64) {
+        let _ = pool.q_one("SELECT * FROM users WHERE id = $1", &[&id]).await;
+    }
+  - |
+    async fn ok_macro(pool: &Pool, name: &str) {
+        let _ = sql!(exec pool, "INSERT INTO tags (name) VALUES ($1)", name);
+    }
+invalid:
+  - |
+    async fn bad1(pool: &Pool, tbl: &str) {
+        let _ = sql!(all pool, &format!("SELECT * FROM {tbl}"));
+    }
+  - |
+    async fn bad2(pool: &Pool, tbl: &str) {
+        let _ = pool.batch_execute(&format!("DROP TABLE {tbl}")).await;
+    }
+  - |
+    async fn bad3(pool: &Pool, id: &str) {
+        let _ = pool.q_exec(&format!("DELETE FROM users WHERE id = '{id}'"), &[]).await;
+    }

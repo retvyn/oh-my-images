@@ -1,0 +1,24 @@
+id: no-bare-db-open
+valid:
+  - |
+    use omi_core::db::new_pool;
+    async fn init(dsn: &str) { let _ = new_pool(dsn).await; }
+  - |
+    use tokio_postgres::{Row, types::ToSql};
+invalid:
+  - |
+    async fn bad(dsn: &str) { let _ = tokio_postgres::connect(dsn, tokio_postgres::NoTls).await; }
+  - |
+    async fn bad_root(dsn: &str) { let _ = ::tokio_postgres::connect(dsn, ::tokio_postgres::NoTls).await; }
+  - |
+    fn bad_cfg(dsn: &str) { let _ = tokio_postgres::Config::from_str(dsn); }
+  - |
+    fn bad_default() { let _: tokio_postgres::Config = Default::default(); }
+  - |
+    fn bad_pool(mgr: deadpool_postgres::Manager) { let _ = deadpool_postgres::Pool::builder(mgr); }
+  - |
+    use deadpool_postgres::Config;
+  - |
+    use tokio_postgres::{NoTls, connect};
+  - |
+    use tokio_postgres as pg;

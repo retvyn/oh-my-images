@@ -1,0 +1,51 @@
+id: no-dangerously-set-inner-html
+valid:
+  - |
+    export const Safe = ({ text }: { text: string }) => <div>{text}</div>;
+  - |
+    export const label = 'renders without dangerouslySetInnerHTML or innerHTML';
+  - |
+    export const writeStream = (s: { write(v: string): void }) => s.write('ok');
+invalid:
+  - |
+    export const Bad = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: html }} />;
+  - |
+    export const BadObj = { dangerouslySetInnerHTML: { __html: '<img />' } };
+  - |
+    export const BadStrKey = { 'dangerouslySetInnerHTML': { __html: '<img />' } };
+  - |
+    export const BadComputed = { ['dangerouslySetInnerHTML']: { __html: '<img />' } };
+  - |
+    export const BadInner = (el: HTMLElement) => { el.innerHTML = '<b>x</b>'; };
+  - |
+    export const BadOuter = (el: HTMLElement) => { el.outerHTML = '<b>x</b>'; };
+  - |
+    export const BadAdj = (el: HTMLElement) => { el.insertAdjacentHTML('beforeend', '<b>x</b>'); };
+  - |
+    export const BadDocWrite = () => { document.write('<b>x</b>'); };
+  - |
+    export const BadWinDocWriteln = () => { window.document.writeln('<b>x</b>'); };
+---
+id: no-dangerously-set-inner-html-ts
+valid:
+  - |
+    export const setText = (el: HTMLElement, text: string) => { el.textContent = text; };
+  - |
+    export const writeLog = (logger: { write(s: string): void }) => logger.write('hello');
+invalid:
+  - |
+    export const badProps = { dangerouslySetInnerHTML: { __html: '<svg />' } };
+  - |
+    export const badStrKey = { "dangerouslySetInnerHTML": { __html: '<svg />' } };
+  - |
+    export const badTplKey = { [`dangerouslySetInnerHTML`]: { __html: '<svg />' } };
+  - |
+    export const badShort = (dangerouslySetInnerHTML: { __html: string }) => ({ dangerouslySetInnerHTML });
+  - |
+    export const badSub = (el: HTMLElement) => { (el as unknown as Record<string, string>)['innerHTML'] = '<img />'; };
+  - |
+    export const badOuter = (el: HTMLElement) => { el.outerHTML = '<img />'; };
+  - |
+    export const badAdj = (el: HTMLElement) => { el.insertAdjacentHTML('afterbegin', '<img />'); };
+  - |
+    export const badDoc = () => { document['write']('<script />'); };

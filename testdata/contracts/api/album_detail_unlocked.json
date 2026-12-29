@@ -1,0 +1,121 @@
+{
+  "locked": false,
+  "album": {
+    "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "user_id": "33333333-3333-3333-3333-333333333333",
+    "username": "alice",
+    "name": "Editorial Film",
+    "intro": "Curated 35mm scans",
+    "cover_photo_id": "22222222-2222-2222-2222-222222222222",
+    "cover_url": "https://img.example.com/i/ab12Cd34Ef?w=480",
+    "is_public": true,
+    "has_password": true,
+    "photo_count": 2,
+    "likes_count": 12,
+    "owner": {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "username": "alice",
+      "nickname": "Alice",
+      "avatar_key": "avatars/alice.png",
+      "avatar_url": "https://img.example.com/i/avatars/alice.png"
+    },
+    "owner_username": "alice",
+    "created_at": "2026-12-11T10:00:00Z",
+    "updated_at": "2026-12-11T10:00:00Z"
+  },
+  "photos": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "short_key": "ab12Cd34Ef",
+      "blob_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "storage_id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+      "user_id": "33333333-3333-3333-3333-333333333333",
+      "group_id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+      "original_name": "mountain.jpg",
+      "title": "Mountain Sunrise",
+      "description": "Golden hour ridge",
+      "ai_description": "Alpine peak illuminated at sunrise",
+      "visibility": "public",
+      "scan_status": "passed",
+      "detail_tier": "hot",
+      "object_key": "2026/12/ab12Cd34Ef.jpg",
+      "thumb_key": "thumbs/2026/12/ab12Cd34Ef.webp",
+      "size_bytes": 245760,
+      "width": 1920,
+      "height": 1080,
+      "mime_type": "image/jpeg",
+      "ext": "jpg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "thumbhash": "IQgGHRIId4iId3d4eHh4eHh4hw==",
+      "phash": 1234567890,
+      "raw_exif": {
+        "Make": "Fujifilm",
+        "Model": "X-T5"
+      },
+      "tags": [
+        "landscape",
+        "sunrise"
+      ],
+      "url": "https://img.example.com/i/ab12Cd34Ef",
+      "thumbnail_url": "https://img.example.com/i/ab12Cd34Ef?w=360",
+      "links": {
+        "url": "https://img.example.com/i/ab12Cd34Ef",
+        "thumbnail_url": "https://img.example.com/i/ab12Cd34Ef?w=360",
+        "markdown": "![mountain.jpg](https://img.example.com/i/ab12Cd34Ef)",
+        "markdown_with_link": "[![mountain.jpg](https://img.example.com/i/ab12Cd34Ef)](https://img.example.com/i/ab12Cd34Ef)",
+        "html": "\u003cimg src=\"https://img.example.com/i/ab12Cd34Ef\" alt=\"mountain.jpg\" /\u003e",
+        "bbcode": "[img]https://img.example.com/i/ab12Cd34Ef[/img]"
+      },
+      "created_at": "2026-12-11T10:00:00Z"
+    },
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "short_key": "zz98Yx76Wv",
+      "blob_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "storage_id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+      "user_id": "33333333-3333-3333-3333-333333333333",
+      "group_id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+      "original_name": "mountain.jpg",
+      "title": "Mountain Sunrise",
+      "description": "Golden hour ridge",
+      "ai_description": "Alpine peak illuminated at sunrise",
+      "visibility": "public",
+      "scan_status": "passed",
+      "detail_tier": "cold",
+      "object_key": "2026/12/ab12Cd34Ef.jpg",
+      "thumb_key": "thumbs/2026/12/ab12Cd34Ef.webp",
+      "size_bytes": 245760,
+      "width": 1920,
+      "height": 1080,
+      "mime_type": "image/jpeg",
+      "ext": "jpg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "thumbhash": "IQgGHRIId4iId3d4eHh4eHh4hw==",
+      "phash": 1234567890,
+      "raw_exif": {
+        "Make": "Fujifilm",
+        "Model": "X-T5"
+      },
+      "tags": [
+        "landscape",
+        "sunrise"
+      ],
+      "url": "https://img.example.com/i/ab12Cd34Ef",
+      "thumbnail_url": "https://img.example.com/i/ab12Cd34Ef?w=360",
+      "links": {
+        "url": "https://img.example.com/i/ab12Cd34Ef",
+        "thumbnail_url": "https://img.example.com/i/ab12Cd34Ef?w=360",
+        "markdown": "![mountain.jpg](https://img.example.com/i/ab12Cd34Ef)",
+        "markdown_with_link": "[![mountain.jpg](https://img.example.com/i/ab12Cd34Ef)](https://img.example.com/i/ab12Cd34Ef)",
+        "html": "\u003cimg src=\"https://img.example.com/i/ab12Cd34Ef\" alt=\"mountain.jpg\" /\u003e",
+        "bbcode": "[img]https://img.example.com/i/ab12Cd34Ef[/img]"
+      },
+      "created_at": "2026-12-11T10:00:00Z"
+    }
+  ],
+  "total": 2,
+  "likes_count": 12,
+  "liked": true
+}

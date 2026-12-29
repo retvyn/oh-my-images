@@ -1,0 +1,29 @@
+id: no-legacy-api-paths-ts
+language: typescript
+severity: error
+message: "All frontend API routes must target /api/v1/* (legacy unversioned /api/* paths are forbidden)"
+files:
+  - "web/src/**/*.ts"
+ignores:
+  - "web/src/**/__tests__/**"
+  - "web/src/locales/**"
+rule:
+  any:
+    - kind: string_fragment
+    - kind: template_string
+  regex: /api/(?:$|[^v]|v(?:$|[^1])|v1[^/"'`?&#\s])
+---
+id: no-legacy-api-paths-tsx
+language: tsx
+severity: error
+message: "All frontend API routes must target /api/v1/* (legacy unversioned /api/* paths are forbidden)"
+files:
+  - "web/src/**/*.tsx"
+ignores:
+  - "web/src/**/__tests__/**"
+  - "web/src/locales/**"
+rule:
+  any:
+    - kind: string_fragment
+    - kind: template_string
+  regex: /api/(?:$|[^v]|v(?:$|[^1])|v1[^/"'`?&#\s])

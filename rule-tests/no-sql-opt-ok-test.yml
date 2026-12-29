@@ -1,0 +1,19 @@
+id: no-sql-opt-ok
+valid:
+  - |
+    async fn ok(pool: &Pool) -> Res<Option<String>> {
+        sql!(opt_val String; pool, "SELECT name FROM users WHERE id = $1", 1)
+    }
+invalid:
+  - |
+    async fn bad1(pool: &Pool) -> Option<String> {
+        sql!(opt_ok String; pool, "SELECT name FROM users WHERE id = $1", 1)
+    }
+  - |
+    async fn bad2(pool: &Pool) -> Option<Row> {
+        sql!(opt pool, "SELECT 1").ok()?
+    }
+  - |
+    async fn bad3(pool: &Pool) -> Option<Option<String>> {
+        sql!(opt_val pool, "SELECT name FROM users").ok()
+    }

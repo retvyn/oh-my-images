@@ -1,0 +1,139 @@
+id: no-dangerously-set-inner-html
+language: tsx
+severity: error
+message: "Raw HTML injection sinks (dangerouslySetInnerHTML, innerHTML, outerHTML, insertAdjacentHTML, document.write/writeln) are forbidden in web/src/**; render structured React elements instead"
+files:
+  - "web/src/**"
+rule:
+  any:
+    - kind: jsx_attribute
+      has:
+        kind: property_identifier
+        regex: ^dangerouslySetInnerHTML$
+    - kind: pair
+      has:
+        field: key
+        kind: property_identifier
+        regex: ^dangerouslySetInnerHTML$
+    - kind: pair
+      has:
+        field: key
+        kind: string
+        regex: ^['"]dangerouslySetInnerHTML['"]$
+    - kind: pair
+      has:
+        field: key
+        kind: computed_property_name
+        regex: ^\[\s*['"`]dangerouslySetInnerHTML['"`]\s*\]$
+    - kind: shorthand_property_identifier
+      regex: ^dangerouslySetInnerHTML$
+    - kind: member_expression
+      has:
+        field: property
+        kind: property_identifier
+        regex: ^(dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML)$
+    - kind: subscript_expression
+      has:
+        field: index
+        kind: string
+        regex: ^['"](dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML)['"]$
+    - kind: member_expression
+      all:
+        - has:
+            field: object
+            any:
+              - kind: identifier
+                regex: ^document$
+              - kind: member_expression
+                has:
+                  field: property
+                  kind: property_identifier
+                  regex: ^document$
+        - has:
+            field: property
+            kind: property_identifier
+            regex: ^write(ln)?$
+    - kind: subscript_expression
+      all:
+        - has:
+            field: object
+            any:
+              - kind: identifier
+                regex: ^document$
+              - kind: member_expression
+                has:
+                  field: property
+                  kind: property_identifier
+                  regex: ^document$
+        - has:
+            field: index
+            kind: string
+            regex: ^['"]write(ln)?['"]$
+---
+id: no-dangerously-set-inner-html-ts
+language: typescript
+severity: error
+message: "Raw HTML injection sinks (dangerouslySetInnerHTML, innerHTML, outerHTML, insertAdjacentHTML, document.write/writeln) are forbidden in web/src/**; render structured React elements instead"
+files:
+  - "web/src/**"
+rule:
+  any:
+    - kind: pair
+      has:
+        field: key
+        kind: property_identifier
+        regex: ^dangerouslySetInnerHTML$
+    - kind: pair
+      has:
+        field: key
+        kind: string
+        regex: ^['"]dangerouslySetInnerHTML['"]$
+    - kind: pair
+      has:
+        field: key
+        kind: computed_property_name
+        regex: ^\[\s*['"`]dangerouslySetInnerHTML['"`]\s*\]$
+    - kind: shorthand_property_identifier
+      regex: ^dangerouslySetInnerHTML$
+    - kind: member_expression
+      has:
+        field: property
+        kind: property_identifier
+        regex: ^(dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML)$
+    - kind: subscript_expression
+      has:
+        field: index
+        kind: string
+        regex: ^['"](dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML)['"]$
+    - kind: member_expression
+      all:
+        - has:
+            field: object
+            any:
+              - kind: identifier
+                regex: ^document$
+              - kind: member_expression
+                has:
+                  field: property
+                  kind: property_identifier
+                  regex: ^document$
+        - has:
+            field: property
+            kind: property_identifier
+            regex: ^write(ln)?$
+    - kind: subscript_expression
+      all:
+        - has:
+            field: object
+            any:
+              - kind: identifier
+                regex: ^document$
+              - kind: member_expression
+                has:
+                  field: property
+                  kind: property_identifier
+                  regex: ^document$
+        - has:
+            field: index
+            kind: string
+            regex: ^['"]write(ln)?['"]$

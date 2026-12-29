@@ -1,0 +1,66 @@
+# cargo-deny configuration for Oh-My-Images pure-Rust workspace
+
+[graph]
+targets = [
+  { triple = "aarch64-apple-darwin" },
+  { triple = "x86_64-unknown-linux-gnu" },
+  { triple = "aarch64-unknown-linux-gnu" },
+]
+all-features = false
+no-default-features = false
+
+[advisories]
+yanked = "deny"
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "chrono 0.4 is required by tokio-postgres (postgres-types TIMESTAMPTZ mapping) and cron 0.15; informational unmaintained notice with no security vulnerability" },
+]
+
+[licenses]
+allow = [
+  "0BSD",
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "IJG", # FSF Free/Libre permissive (jpeg-encoder)
+  "ISC",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
+]
+confidence-threshold = 0.8
+unused-allowed-license = "deny"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+deny = [
+  # Pure-Rust TLS & SSH boundary: no OpenSSL / native-tls / libssh2 C bindings
+  { name = "openssl-sys" },
+  { name = "native-tls" },
+  { name = "libssh2-sys" },
+  # Database layer boundary: tokio-postgres + deadpool-postgres only (no ORMs/SQLite)
+  { name = "sqlx" },
+  { name = "diesel" },
+  { name = "sea-orm" },
+  { name = "rusqlite" },
+  # Storage SDK boundary: pure-Rust bespoke drivers only
+  { name = "aws-sdk-s3" },
+  { name = "aws-config" },
+  { name = "rusoto_core" },
+  { name = "rusoto_s3" },
+  { name = "opendal" },
+  { name = "object_store" },
+  # Protocol boundary: no protobuf/gRPC bloat
+  { name = "tonic" },
+  { name = "prost" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

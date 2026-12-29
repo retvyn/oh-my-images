@@ -1,0 +1,27 @@
+id: no-transition-all-ts
+valid:
+  - |
+    export const btn = 'transition-[transform,background-color,border-color,color,opacity] duration-150';
+  - |
+    export const morph = 'transition-[opacity,filter,visibility] border-top-color transition-[border-top-color]';
+  - |
+    export const basic = 'transition-colors transition-opacity transition-transform';
+invalid:
+  - |
+    export const badAll = 'opacity-0 transition-all group-hover:opacity-100';
+  - |
+    export const badVariant = 'hover:transition-all duration-200';
+  - |
+    export const badWidth = 'transition-[width] duration-200';
+  - |
+    export const badHeight = 'transition-[height]';
+  - |
+    export const badTop = 'transition-[top,opacity]';
+  - |
+    export const badLeft = 'transition-[opacity,left]';
+  - |
+    export const badMaxHeight = 'transition-[max-height]';
+  - |
+    export const badMargin = 'transition-[margin-top]';
+  - |
+    export const badTpl = `px-2 ${'transition-all'} py-1`;

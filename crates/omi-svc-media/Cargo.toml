@@ -1,0 +1,48 @@
+[package]
+name = "omi-svc-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Media, auth, OAuth, token, explore, album, share, moderation, report, AI task, and Zip64 photo export services for Oh-My-Images"
+
+[features]
+test-utils = []
+
+[dependencies]
+omi-core.workspace = true
+omi-drivers.workspace = true
+omi-media.workspace = true
+omi-storage.workspace = true
+
+async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+chrono = { workspace = true, features = ["serde"] }
+csv.workspace = true
+futures-util.workspace = true
+hex.workspace = true
+md-5.workspace = true
+moka = { workspace = true, features = ["sync"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "sync", "time", "fs", "io-util"] }
+tokio-postgres.workspace = true
+tokio-util = { workspace = true, features = ["io"] }
+tracing.workspace = true
+url.workspace = true
+uuid = { workspace = true, features = ["serde", "v4", "v7"] }
+zip = { workspace = true, features = ["deflate"] }
+
+[dev-dependencies]
+omi-core = { workspace = true, features = ["test-utils"] }
+omi-svc-media = { path = ".", features = ["test-utils"] }
+bcrypt.workspace = true
+image = { workspace = true, features = ["png"] }
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

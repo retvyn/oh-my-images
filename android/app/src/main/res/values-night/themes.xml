@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OhMyImages" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/omi_primary_dark</item>
+        <item name="colorOnPrimary">@color/omi_on_primary_dark</item>
+        <item name="colorSurface">@color/omi_surface_dark</item>
+        <item name="colorOnSurface">@color/omi_fg_dark</item>
+        <item name="android:colorBackground">@color/omi_bg_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

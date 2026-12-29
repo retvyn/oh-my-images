@@ -1,0 +1,16 @@
+id: no-transition-all-tsx
+language: tsx
+severity: error
+message: "Do not animate layout properties in web/src/** (ban transition-all and transition-[width/height/top/left/right/bottom/inset/margin/padding]); animate GPU-composited transform, opacity, clip-path, or filter instead"
+files:
+  - "web/src/**"
+ignores:
+  - "web/src/locales/**"
+rule:
+  any:
+    - kind: string_fragment
+    - kind: template_string
+  all:
+    - any:
+        - regex: "(^|\\s|:|`|'|\"|\\})transition-all\\b"
+        - regex: "(^|\\s|:|`|'|\"|\\})transition-\\[([^\\]]*(,|_))?((min-|max-)?(width|height)|top|left|right|bottom|(inset|margin|padding)(-[a-z]+)?)(\\]|,|_)"

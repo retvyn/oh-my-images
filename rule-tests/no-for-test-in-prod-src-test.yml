@@ -1,0 +1,27 @@
+id: no-for-test-in-prod-src
+valid:
+  - |
+    pub fn normal_helper() {}
+  - |
+    #[cfg(test)]
+    pub fn seed_for_test() {}
+  - |
+    #[cfg(any(test, feature = "test-utils"))]
+    #[doc(hidden)]
+    pub fn closed_for_test() {}
+  - |
+    #[cfg(test)]
+    mod tests {
+        fn mk_for_test() {}
+    }
+invalid:
+  - |
+    pub fn leaked_for_test() {}
+  - |
+    #[doc(hidden)]
+    pub fn hidden_only_for_test() {}
+  - |
+    struct S;
+    impl S {
+        pub fn seed_for_test(&self) {}
+    }

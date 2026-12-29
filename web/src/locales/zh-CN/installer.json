@@ -1,0 +1,81 @@
+{
+  "installer": {
+    "title": "Oh-My-Images 安装向导",
+    "stepOf": "步骤 {{current}} / {{total}}",
+    "next": "下一步",
+    "prev": "上一步",
+    "steps": {
+      "license": "许可协议",
+      "database": "数据库配置",
+      "siteAdmin": "站点与超管",
+      "complete": "安装完成"
+    },
+    "license": {
+      "heading": "软件许可与免责声明",
+      "agreeLabel": "我已完整阅读并同意遵守上述软件许可与免责声明"
+    },
+    "db": {
+      "heading": "数据库连接配置",
+      "installToken": "安装密钥 (Install Token)",
+      "installTokenRequiredError": "请先输入安装密钥",
+      "host": "数据库主机",
+      "port": "端口",
+      "user": "用户名",
+      "password": "密码",
+      "database": "数据库名",
+      "sslmode": "SSL 模式",
+      "testButton": "测试数据库连接",
+      "testing": "正在检测连通性…",
+      "probeSuccess": "数据库连接成功",
+      "probeRejected": "数据库连接失败",
+      "probeRejectedDetail": "检测到 PostgreSQL 主版本为 {{major}}（{{version}}），请使用 PostgreSQL 18 或更高版本。",
+      "ducklakeStatus": "DuckLake 冷热分层",
+      "lakehousePath": "冷层湖仓路径",
+      "available": "已安装可用",
+      "validation": {
+        "hostRequired": "请填写数据库主机",
+        "portInvalid": "端口号无效",
+        "userRequired": "请填写用户名",
+        "databaseRequired": "请填写数据库名"
+      }
+    },
+    "siteAdmin": {
+      "heading": "站点信息与超级管理员配置",
+      "siteSection": "站点与存储配置",
+      "siteName": "站点名称",
+      "siteUrl": "站点访问地址 (URL)",
+      "siteDesc": "站点副标题 / 简介",
+      "lakehousePath": "冷数据归档路径",
+      "adminSection": "超级管理员账号",
+      "adminUsername": "管理员用户名",
+      "adminEmail": "管理员邮箱",
+      "adminPassword": "登录密码",
+      "adminConfirmPassword": "确认密码",
+      "startInstall": "开始执行安装",
+      "installing": "正在执行初始化安装…",
+      "progressTitle": "实时安装进度",
+      "logConsole": "安装执行日志",
+      "waitingLogs": "等待服务端输出安装进度…",
+      "eventCount": "{{count}} 条事件",
+      "installFailed": "安装过程发生错误",
+      "validation": {
+        "siteNameRequired": "请输入站点名称",
+        "siteUrlInvalid": "请输入有效的 http:// 或 https:// 站点地址",
+        "usernameMin": "用户名至少 3 个字符，仅支持字母、数字、下划线和短横线",
+        "emailInvalid": "请输入有效的电子邮箱地址",
+        "passwordMin": "密码长度至少 8 位",
+        "passwordMismatch": "两次输入的密码不一致"
+      }
+    },
+    "complete": {
+      "heading": "安装完成",
+      "summarySite": "站点名称",
+      "summaryUrl": "站点地址",
+      "summaryAdmin": "超级管理员",
+      "summaryDb": "数据库引擎",
+      "summaryTiering": "分层架构",
+      "goHome": "进入站点首页",
+      "goLogin": "前往登录"
+    }
+  }
+}

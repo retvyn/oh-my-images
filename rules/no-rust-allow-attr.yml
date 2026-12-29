@@ -1,0 +1,18 @@
+id: no-rust-allow-attr
+language: rust
+severity: error
+message: "Use #[expect(..., reason = \"...\")] instead of #[allow(...)] in production Rust sources so stale lint suppressions fail compilation"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  any:
+    - kind: attribute_item
+      regex: ^#\[\s*allow\s*\(
+    - kind: inner_attribute_item
+      regex: ^#!\[\s*allow\s*\(

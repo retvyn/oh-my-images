@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Oh-My-Images</string>
+    <string name="server_connect_title">Connect to Server</string>
+    <string name="server_connect_subtitle">Enter the base URL of your Oh-My-Images instance (http:// or https://).</string>
+    <string name="server_label_hint">Server Name (optional)</string>
+    <string name="server_url_hint">Server URL</string>
+    <string name="server_url_helper">Example: https://img.example.com or http://10.0.2.2:8080</string>
+    <string name="server_test_connection">Test Connection</string>
+    <string name="server_connect_save">Connect</string>
+    <string name="server_cancel">Cancel</string>
+    <string name="server_saved_heading">Saved Servers</string>
+    <string name="server_saved_empty">No saved servers yet.</string>
+    <string name="server_active_badge">Active</string>
+    <string name="server_delete">Remove</string>
+    <string name="server_probe_testing">Checking /healthz and /api/v1/configs…</string>
+    <string name="server_probe_ok">Connected: %1$s (v%2$s)</string>
+    <string name="server_probe_uninstalled">Reachable (setup pending, v%1$s)</string>
+    <string name="server_probe_degraded">Server reachable but degraded (%1$s)</string>
+    <string name="server_probe_failed">Connection failed: %1$s</string>
+    <string name="server_invalid_url">Enter a valid http:// or https:// server URL.</string>
+    <string name="error_overlay_title">Unable to reach server</string>
+    <string name="error_overlay_retry">Retry</string>
+    <string name="error_overlay_reload">Reload</string>
+    <string name="error_overlay_switch_server">Switch Server</string>
+    <string name="welcome_title">No server connected</string>
+    <string name="welcome_subtitle">Add an Oh-My-Images server URL to start managing photos, albums, and administration.</string>
+    <string name="welcome_action">Connect Server</string>
+    <string name="back_press_exit_hint">Press back again to exit</string>
+    <string name="download_started">Downloading %1$s…</string>
+    <string name="download_ignored">Unsupported download link.</string>
+    <string name="download_permission_needed">Storage permission is required to save downloads.</string>
+    <string name="file_chooser_title">Choose file or photo</string>
+    <string name="js_dialog_ok">OK</string>
+    <string name="js_dialog_cancel">Cancel</string>
+    <string name="ssl_error_title">SSL Certificate Warning</string>
+    <string name="ssl_error_message">The security certificate for %1$s could not be verified. Connection cancelled for your protection.</string>
+</resources>

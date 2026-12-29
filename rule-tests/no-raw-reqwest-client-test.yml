@@ -1,0 +1,29 @@
+id: no-raw-reqwest-client
+valid:
+  - |
+    use omi_net::SafeHttpClient;
+    fn ok() { let _ = SafeHttpClient::strict(std::time::Duration::from_secs(10)); }
+  - |
+    use reqwest::{Client, Method};
+    fn ok_param(_c: &Client, _m: Method) {}
+invalid:
+  - |
+    fn bad1() { let _ = reqwest::Client::new(); }
+  - |
+    fn bad_root() { let _ = ::reqwest::Client::builder(); }
+  - |
+    fn bad2() { let _ = reqwest::ClientBuilder::new(); }
+  - |
+    fn bad3() { let _ = Client::default(); }
+  - |
+    fn bad_default_type() { let _c: reqwest::Client = Default::default(); }
+  - |
+    fn bad_ufcs() { let _ = <reqwest::Client as Default>::default(); }
+  - |
+    async fn bad4() { let _ = reqwest::get("https://example.com").await; }
+  - |
+    use reqwest::{Method, ClientBuilder};
+  - |
+    use reqwest::{self, Method};
+  - |
+    use reqwest as rq;

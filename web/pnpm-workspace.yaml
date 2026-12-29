@@ -1,0 +1,3 @@
+# Keep this file present: deploy/Dockerfile copies web/pnpm-workspace.yaml.
+# pnpm 12 applies a default 1440-minute (24h) minimumReleaseAge cooldown.
+{}

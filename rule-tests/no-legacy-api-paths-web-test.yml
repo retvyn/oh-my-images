@@ -1,0 +1,35 @@
+id: no-legacy-api-paths-ts
+valid:
+  - |
+    const url = '/api/v1/photos';
+  - |
+    const url = `/api/v1/albums/${id}`;
+  - |
+    const root = '/api/v1';
+  - |
+    const full = `${base}/api/v1/configs?k=1`;
+invalid:
+  - |
+    const url = '/api/photos';
+  - |
+    const url = `/api/admin/users/${id}`;
+  - |
+    const url = `${base}/api/photos`;
+  - |
+    const url = 'https://example.com/api/v2/photos';
+  - |
+    const url = '/api/v2/photos';
+  - |
+    const url = '/api/v10/photos';
+  - |
+    const url = '/api/';
+---
+id: no-legacy-api-paths-tsx
+valid:
+  - |
+    const el = <a href="/api/v1/configs">ok</a>;
+invalid:
+  - |
+    const el = <a href="/api/configs">bad</a>;
+  - |
+    const el = <a href={`${base}/api/configs`}>bad</a>;

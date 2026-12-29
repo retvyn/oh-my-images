@@ -1,0 +1,41 @@
+id: no-raw-reqwest-client
+language: rust
+severity: error
+message: "Do not construct bare reqwest::Client or call reqwest::get outside SSRF-safe wrappers (crates/omi-net/src/http.rs) or CLI healthcheck"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "crates/omi-net/src/http.rs"
+  - "bins/oh-my-images/src/healthcheck.rs"
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  any:
+    - pattern: reqwest::Client::new()
+    - pattern: reqwest::Client::builder()
+    - pattern: reqwest::Client::default()
+    - pattern: reqwest::ClientBuilder::new()
+    - pattern: reqwest::ClientBuilder::default()
+    - pattern: reqwest::get($$$)
+    - pattern: Client::new()
+    - pattern: Client::builder()
+    - pattern: Client::default()
+    - pattern: ClientBuilder::new()
+    - pattern: ClientBuilder::default()
+    - kind: scoped_identifier
+      regex: ^(::)?reqwest::(Client::(new|builder|default)|ClientBuilder::(new|default)|get)$
+    - kind: scoped_type_identifier
+      regex: ^(::)?reqwest::ClientBuilder$
+    - pattern: 'let $VAR: $TY = Default::default();'
+    - pattern: 'let $VAR: $TY = std::default::Default::default();'
+    - pattern: 'let $VAR: $TY = ::std::default::Default::default();'
+    - pattern: '<$TY as Default>::default()'
+    - pattern: '<$TY as std::default::Default>::default()'
+    - kind: use_declaration
+      regex: \breqwest(\s+as\b|::(\*|(ClientBuilder|get)\b|\{[^;]*\b(self|ClientBuilder|get)\b))
+constraints:
+  TY:
+    regex: ^(::)?(reqwest::)?(Client|ClientBuilder)$

@@ -1,0 +1,40 @@
+id: no-for-test-in-prod-src
+language: rust
+severity: error
+message: "Functions ending in _for_test in production sources must be gated with #[cfg(test)] or #[cfg(any(test, feature = \"test-utils\"))]"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  kind: function_item
+  has:
+    field: name
+    regex: _for_test$
+  not:
+    any:
+      - follows:
+          kind: attribute_item
+          stopBy:
+            not:
+              any:
+                - kind: attribute_item
+                - kind: line_comment
+                - kind: block_comment
+          regex: ^#\[cfg\([^]]*(test|feature\s*=\s*"test-utils")
+      - inside:
+          kind: mod_item
+          stopBy: end
+          follows:
+            kind: attribute_item
+            stopBy:
+              not:
+                any:
+                  - kind: attribute_item
+                  - kind: line_comment
+                  - kind: block_comment
+            regex: ^#\[cfg\([^]]*(test|feature\s*=\s*"test-utils")

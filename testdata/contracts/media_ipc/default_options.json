@@ -1,0 +1,9 @@
+{
+  "fit": "scale-down",
+  "quality": 75,
+  "strip_exif": false,
+  "compute_hashes": false,
+  "watermark": {
+    "kind": "none"
+  }
+}

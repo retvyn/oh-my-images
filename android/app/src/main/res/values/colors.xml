@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="omi_bg_light">#FAFAFA</color>
+    <color name="omi_surface_light">#FFFFFF</color>
+    <color name="omi_fg_light">#171717</color>
+    <color name="omi_muted_light">#737373</color>
+    <color name="omi_border_light">#E5E5E5</color>
+
+    <color name="omi_bg_dark">#0A0A0A</color>
+    <color name="omi_surface_dark">#171717</color>
+    <color name="omi_fg_dark">#FAFAFA</color>
+    <color name="omi_muted_dark">#A3A3A3</color>
+    <color name="omi_border_dark">#262626</color>
+
+    <color name="omi_primary">#171717</color>
+    <color name="omi_on_primary">#FAFAFA</color>
+    <color name="omi_primary_dark">#FAFAFA</color>
+    <color name="omi_on_primary_dark">#171717</color>
+    <color name="omi_error">#DC2626</color>
+    <color name="omi_success">#16A34A</color>
+</resources>

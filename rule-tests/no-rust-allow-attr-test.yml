@@ -1,0 +1,17 @@
+id: no-rust-allow-attr
+valid:
+  - |
+    #[expect(clippy::too_many_arguments, reason = "builder signature")]
+    fn ok() {}
+  - |
+    #[derive(Debug)]
+    struct S;
+invalid:
+  - |
+    #[allow(dead_code)]
+    fn bad() {}
+  - |
+    #[ allow(dead_code) ]
+    fn bad_ws() {}
+  - |
+    #![allow(clippy::unwrap_used)]

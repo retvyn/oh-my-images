@@ -1,0 +1,33 @@
+id: no-sql-format-interpolation
+language: rust
+# Enforced as error after converting lock_asc to static SQL and routing DDL via quote_ident helpers.
+severity: error
+message: "Do not pass format!(...) directly into SQL execution; use static SQL with bound $1..$n parameters or an allowlisted identifier helper"
+files:
+  - "crates/**/*.rs"
+  - "bins/**/*.rs"
+ignores:
+  - "**/tests/**"
+  - "**/src/tests.rs"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  any:
+    - kind: macro_invocation
+      regex: ^sql!\([\s\S]*\bformat!\(
+    - kind: call_expression
+      all:
+        - has:
+            field: function
+            kind: field_expression
+            has:
+              field: field
+              regex: ^(q_opt|q_opt_val|q_one|q_val|q_all|q_exec|q_col|q_req|q_req_val|q_exec_req|q_uncached_opt|q_uncached_one|q_uncached_all|q_uncached_exec|query|query_one|query_opt|query_raw|query_typed|query_typed_raw|simple_query|batch_execute|execute|execute_raw|prepare|prepare_cached|prepare_typed|prepare_typed_cached)$
+        - has:
+            field: arguments
+            has:
+              kind: macro_invocation
+              stopBy:
+                not:
+                  kind: reference_expression
+              regex: ^format!\(

@@ -1,0 +1,48 @@
+[package]
+name = "omi-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+omi-drivers = { path = "../crates/omi-drivers" }
+omi-media = { path = "../crates/omi-media" }
+omi-net = { path = "../crates/omi-net" }
+omi-svc-media = { path = "../crates/omi-svc-media" }
+serde_json = "1"
+url = "2.5"
+
+[[bin]]
+name = "media_decode_pipeline"
+path = "fuzz_targets/media_decode_pipeline.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cloud_query_parser"
+path = "fuzz_targets/cloud_query_parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ai_response_parser"
+path = "fuzz_targets/ai_response_parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ssrf_url_validator"
+path = "fuzz_targets/ssrf_url_validator.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

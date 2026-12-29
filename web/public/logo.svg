@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <defs>
+    <linearGradient id="omi-brand-grad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8052ff" />
+      <stop offset="52%" stop-color="#4f70e5" />
+      <stop offset="100%" stop-color="#15846e" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M12 2.4L21.6 19.8H2.4L12 2.4ZM12 7.8L6.8 17.2H17.2L12 7.8Z"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="url(#omi-brand-grad)"
+  />
+</svg>
